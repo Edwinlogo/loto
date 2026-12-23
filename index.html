@@ -145,11 +145,53 @@
 
     <!-- 0. Top 3 Sugeridos por Probabilidad -->
     <section id="secPredicciones" class="astro-fade-up rounded-2xl border border-astroyellow/40 bg-gradient-to-br from-astronav/90 via-cardbg/90 to-slatebg/95 p-5 shadow-2xl shadow-blue-950/60">
-      <div class="flex items-center justify-between gap-2 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h2 class="text-base sm:text-lg font-black text-white">
           Top 3 Probables <span class="text-astroyellow">(Siguiente Sorteo)</span>
         </h2>
-        <span id="metaGenerated" class="text-xs text-blue-200/75"></span>
+        <div class="flex items-center gap-3">
+          <div class="relative" id="rulesDropdownWrap">
+            <button
+              id="btnRulesToggle"
+              type="button"
+              onclick="toggleRulesMenu()"
+              class="inline-flex items-center gap-2 rounded-lg border border-astroyellow/50 bg-slatebg/90 hover:bg-blue-900/80 px-3 py-1.5 text-xs font-bold text-astroyellow transition-colors"
+            >
+              <span id="rulesBtnLabel">Reglas (6/6)</span>
+              <span class="text-[10px]">&#9662;</span>
+            </button>
+            <div
+              id="rulesMenu"
+              class="hidden absolute right-0 mt-2 w-60 rounded-xl border border-astrosky/50 bg-slatebg/95 backdrop-blur-md p-3 shadow-2xl shadow-blue-950/80 z-40 space-y-2"
+            >
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleFreq" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Frecuencia por posición</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleGap" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Atraso (Gaps)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleParidad" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Paridad (P/I)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleRango" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Rango (Bajos/Altos)</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleSuma" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Suma de cifras</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+                <input type="checkbox" id="ruleUlt2" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+                <span>Terminaciones (Ult2)</span>
+              </label>
+            </div>
+          </div>
+          <span id="metaGenerated" class="text-xs text-blue-200/75"></span>
+        </div>
       </div>
       <div id="prediccionesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>

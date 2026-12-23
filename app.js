@@ -148,9 +148,208 @@ function renderTemporadas() {
   }).join('');
 }
 
+function toggleRulesMenu() {
+  const menu = document.getElementById('rulesMenu');
+  if (menu) menu.classList.toggle('hidden');
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('rulesDropdownWrap');
+  const menu = document.getElementById('rulesMenu');
+  if (wrap && menu && !wrap.contains(e.target)) {
+    menu.classList.add('hidden');
+  }
+});
+
+function getActiveRules() {
+  return {
+    freq: document.getElementById('ruleFreq')?.checked ?? true,
+    gap: document.getElementById('ruleGap')?.checked ?? true,
+    paridad: document.getElementById('ruleParidad')?.checked ?? true,
+    rango: document.getElementById('ruleRango')?.checked ?? true,
+    suma: document.getElementById('ruleSuma')?.checked ?? true,
+    ult2: document.getElementById('ruleUlt2')?.checked ?? true,
+  };
+}
+
+function onRulesChange() {
+  const rules = getActiveRules();
+  const count = Object.values(rules).filter(Boolean).length;
+  const label = document.getElementById('rulesBtnLabel');
+  if (label) label.textContent = `Reglas (${count}/6)`;
+  renderPredicciones();
+}
+
+function computeTop3Dynamic(sorteos, nombre, rules) {
+  const n = sorteos.length;
+  const posKeys = ['C1', 'C2', 'C3', 'C4'];
+
+  // 1. Positional distributions (freq & gap)
+  const posScores = [];
+  for (let i = 0; i < 4; i++) {
+    const pos = posKeys[i];
+    const emp = [];
+    const gap = [];
+    for (let d = 0; d < 10; d++) {
+      let f = 0;
+      let atr = n;
+      for (let idx = 0; idx < n; idx++) {
+        if (sorteos[idx][pos] === d) {
+          if (atr === n) atr = idx;
+          f++;
+        }
+      }
+      emp.push((f + 1) / (n + 10));
+      gap.push(1 - Math.pow(0.9, atr + 1));
+    }
+    const sumEmp = emp.reduce((a, b) => a + b, 0);
+    const sumGap = gap.reduce((a, b) => a + b, 0);
+    const scores = [];
+    for (let d = 0; d < 10; d++) {
+      if (rules.freq && rules.gap) {
+        scores.push(0.60 * (emp[d] / sumEmp) + 0.40 * (gap[d] / sumGap));
+      } else if (rules.freq) {
+        scores.push(emp[d] / sumEmp);
+      } else if (rules.gap) {
+        scores.push(gap[d] / sumGap);
+      } else {
+        scores.push(0.10);
+      }
+    }
+    posScores.push(scores);
+  }
+
+  // 2. Paridad, Rango, Suma, Ult2 distributions
+  const parCounts = {};
+  const ranCounts = {};
+  const sumCounts = {};
+  const ult2Counts = {};
+  const ult2Gap = {};
+  for (let idx = 0; idx < n; idx++) {
+    const s = sorteos[idx];
+    parCounts[s.Paridad] = (parCounts[s.Paridad] || 0) + 1;
+    ranCounts[s.Rango] = (ranCounts[s.Rango] || 0) + 1;
+    sumCounts[s.Suma] = (sumCounts[s.Suma] || 0) + 1;
+    ult2Counts[s.Ult2] = (ult2Counts[s.Ult2] || 0) + 1;
+    if (ult2Gap[s.Ult2] === undefined) ult2Gap[s.Ult2] = idx;
+  }
+
+  const ult2Scores = {};
+  let sumUlt2Gap = 0;
+  const ult2GapRaw = {};
+  for (let i = 0; i < 100; i++) {
+    const u2 = String(i).padStart(2, '0');
+    const g = ult2Gap[u2] !== undefined ? ult2Gap[u2] : n;
+    const gv = 1 - Math.pow(0.99, g + 1);
+    ult2GapRaw[u2] = gv;
+    sumUlt2Gap += gv;
+  }
+  for (let i = 0; i < 100; i++) {
+    const u2 = String(i).padStart(2, '0');
+    const pFreq = ((ult2Counts[u2] || 0) + 1) / (n + 100);
+    const pGap = ult2GapRaw[u2] / sumUlt2Gap;
+    ult2Scores[u2] = 0.65 * pFreq + 0.35 * pGap;
+  }
+
+  // 3. Candidate pool: top 4 digits per position + top 15 Ult2 paired with top 3 C1/C2
+  const topPerPos = posScores.map((sc) =>
+    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].sort((a, b) => sc[b] - sc[a]).slice(0, 4)
+  );
+  const candidateSet = new Set();
+  for (const d1 of topPerPos[0]) {
+    for (const d2 of topPerPos[1]) {
+      for (const d3 of topPerPos[2]) {
+        for (const d4 of topPerPos[3]) {
+          candidateSet.add(`${d1}${d2}${d3}${d4}`);
+        }
+      }
+    }
+  }
+  if (rules.ult2) {
+    const topUlt2 = Object.entries(ult2Scores)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .map((x) => x[0]);
+    for (const d1 of topPerPos[0].slice(0, 3)) {
+      for (const d2 of topPerPos[1].slice(0, 3)) {
+        for (const u2 of topUlt2) {
+          candidateSet.add(`${d1}${d2}${u2}`);
+        }
+      }
+    }
+  }
+
+  // 4. Score candidates using active rules
+  const ranked = [];
+  for (const num of candidateSet) {
+    const d1 = Number(num[0]);
+    const d2 = Number(num[1]);
+    const d3 = Number(num[2]);
+    const d4 = Number(num[3]);
+    const ds = [d1, d2, d3, d4];
+    let logScore = 0;
+
+    if (rules.freq || rules.gap) {
+      logScore += Math.log(posScores[0][d1]) + Math.log(posScores[1][d2])
+        + Math.log(posScores[2][d3]) + Math.log(posScores[3][d4]);
+    }
+    if (rules.paridad) {
+      const pares = ds.filter((d) => d % 2 === 0).length;
+      const par = `${pares}P-${4 - pares}I`;
+      logScore += Math.log(((parCounts[par] || 0) + 1) / (n + 5));
+    }
+    if (rules.rango) {
+      const bajos = ds.filter((d) => d <= 4).length;
+      const ran = `${bajos}B-${4 - bajos}A`;
+      logScore += Math.log(((ranCounts[ran] || 0) + 1) / (n + 5));
+    }
+    if (rules.suma) {
+      const sm = d1 + d2 + d3 + d4;
+      logScore += Math.log(((sumCounts[sm] || 0) + 1) / (n + 37));
+    }
+    if (rules.ult2) {
+      logScore += Math.log(ult2Scores[num.slice(2, 4)]);
+    }
+
+    ranked.push({
+      numero: num,
+      score: logScore,
+      posiciones: ds.map((d, idx) => ({
+        posicion: posKeys[idx],
+        digito: d,
+        probabilidad_pct: +(posScores[idx][d] * 100).toFixed(1),
+      })),
+    });
+  }
+
+  ranked.sort((a, b) => b.score - a.score || a.numero.localeCompare(b.numero));
+  return {
+    nombre,
+    total_sorteos: n,
+    opciones: ranked.slice(0, 3),
+  };
+}
+
 function renderPredicciones() {
   const grid = document.getElementById('prediccionesGrid');
-  if (!DATA.predicciones) return;
+  if (!DATA) return;
+
+  const rules = getActiveRules();
+  const anyRule = Object.values(rules).some(Boolean);
+  if (!anyRule) {
+    grid.innerHTML = '<p class="col-span-full text-center text-xs text-blue-200/75 py-4">Selecciona al menos una regla en el menú para calcular el Top 3.</p>';
+    return;
+  }
+
+  const ambosSorteos = [...DATA.sol.sorteos, ...DATA.luna.sorteos].sort((a, b) =>
+    b.Fecha.localeCompare(a.Fecha) || Number(b.Sorteo) - Number(a.Sorteo)
+  );
+
+  const computed = {
+    sol: computeTop3Dynamic(DATA.sol.sorteos, 'Astro Sol', rules),
+    luna: computeTop3Dynamic(DATA.luna.sorteos, 'Astro Luna', rules),
+    ambos: computeTop3Dynamic(ambosSorteos, 'Ambos', rules),
+  };
 
   const configs = [
     {
@@ -180,11 +379,10 @@ function renderPredicciones() {
   ];
 
   grid.innerHTML = configs.map((cfg) => {
-    const p = DATA.predicciones[cfg.key];
+    const p = computed[cfg.key];
     if (!p) return '';
-    const opciones = (p.opciones || [{ ranking: 1, numero: p.numero, posiciones: p.posiciones }]).slice(0, 3);
 
-    const opcionesHtml = opciones.map((opt) => {
+    const opcionesHtml = p.opciones.map((opt) => {
       const probsHtml = opt.posiciones.map((pos) => `
         <span class="font-mono text-[11px] font-bold ${cfg.accent}">${pos.probabilidad_pct.toFixed(1)}%</span>
       `).join('');
