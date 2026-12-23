@@ -159,8 +159,7 @@ function renderPredicciones() {
       border: 'border-astroyellow/50',
       accent: 'text-astroyellow',
       pill: 'bg-astroyellow/20 text-astroyellow border-astroyellow/40',
-      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/35 text-white',
-      btn: 'bg-astroyellow hover:bg-yellow-300 text-astroblue font-black border-astroyellow',
+      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/35 hover:border-astroyellow',
     },
     {
       key: 'luna',
@@ -168,8 +167,7 @@ function renderPredicciones() {
       border: 'border-astrosky/60',
       accent: 'text-blue-300',
       pill: 'bg-astrosky/25 text-blue-200 border-astrosky/40',
-      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astrosky/40 text-white',
-      btn: 'bg-astrosky/25 hover:bg-astrosky/40 text-white font-bold border-astrosky/50',
+      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astrosky/40 hover:border-blue-300',
     },
     {
       key: 'ambos',
@@ -177,64 +175,43 @@ function renderPredicciones() {
       border: 'border-astroyellow/35',
       accent: 'text-yellow-200',
       pill: 'bg-blue-500/20 text-yellow-200 border-astroyellow/30',
-      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/30 text-white',
-      btn: 'bg-blue-900/70 hover:bg-blue-800/80 text-astroyellow font-bold border-astroyellow/40',
+      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/30 hover:border-astroyellow',
     },
   ];
 
   grid.innerHTML = configs.map((cfg) => {
     const p = DATA.predicciones[cfg.key];
     if (!p) return '';
-    const opciones = p.opciones || [{ ranking: 1, numero: p.numero, posiciones: p.posiciones }];
-    const top1 = opciones[0];
-    const extras = opciones.slice(1, 3);
+    const opciones = (p.opciones || [{ ranking: 1, numero: p.numero, posiciones: p.posiciones }]).slice(0, 3);
 
-    const digitsHtml = top1.posiciones.map((pos) => `
-      <div class="rounded-lg bg-slatebg/90 border border-astrosky/30 p-1.5 text-center">
-        <span class="block text-[10px] uppercase text-blue-300/75">${pos.posicion}</span>
-        <span class="block font-mono text-base font-black text-white">${pos.digito}</span>
-        <span class="block text-[10px] ${cfg.accent} font-bold">${pos.probabilidad_pct.toFixed(1)}%</span>
-      </div>
-    `).join('');
+    const opcionesHtml = opciones.map((opt) => {
+      const probsHtml = opt.posiciones.map((pos) => `
+        <span class="font-mono text-[11px] font-bold ${cfg.accent}">${pos.probabilidad_pct.toFixed(1)}%</span>
+      `).join('');
 
-    const extrasHtml = extras.map((opt) => `
-      <button
-        type="button"
-        onclick="quickAnalyze('${opt.numero}', '${cfg.scope}')"
-        class="rounded-xl border ${cfg.optBtn} px-3 py-2 text-center transition-all duration-200 hover:scale-[1.02]"
-      >
-        <span class="block text-[10px] uppercase text-blue-300/75">Opción #${opt.ranking}</span>
-        <span class="block font-mono text-xl font-black tracking-widest text-white">${opt.numero}</span>
-      </button>
-    `).join('');
+      return `
+        <button
+          type="button"
+          onclick="quickAnalyze('${opt.numero}', '${cfg.scope}')"
+          class="w-full rounded-xl border ${cfg.optBtn} px-3 py-3 text-center transition-all duration-200 hover:scale-[1.02]"
+        >
+          <span class="block font-mono text-2xl sm:text-3xl font-black tracking-[0.22em] text-white astro-num-glow">${opt.numero}</span>
+          <div class="grid grid-cols-4 gap-1 mt-1.5 pt-1.5 border-t border-astrosky/20">
+            ${probsHtml}
+          </div>
+        </button>
+      `;
+    }).join('');
 
     return `
-      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col justify-between gap-3.5">
+      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <span class="font-black text-sm ${cfg.accent}">${p.nombre}</span>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
         </div>
-
-        <div class="text-center py-1">
-          <span class="text-[10px] uppercase tracking-wider text-blue-200/70">Opción #1</span>
-          <p class="font-mono text-4xl font-black tracking-[0.22em] text-white astro-num-glow">${top1.numero}</p>
+        <div class="flex flex-col gap-2.5">
+          ${opcionesHtml}
         </div>
-
-        <div class="grid grid-cols-4 gap-1.5">
-          ${digitsHtml}
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          ${extrasHtml}
-        </div>
-
-        <button
-          type="button"
-          onclick="quickAnalyze('${top1.numero}', '${cfg.scope}')"
-          class="w-full rounded-lg border ${cfg.btn} py-1.5 text-xs transition-all duration-300 hover:scale-[1.02]"
-        >
-          Analizar ${top1.numero}
-        </button>
       </div>
     `;
   }).join('');
