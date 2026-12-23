@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Súper Astro — Dashboard Estadístico (2026)</title>
+  <title>Estadística Súper Astro</title>
   <link rel="icon" type="image/png" href="assets/superastro-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,24 +56,6 @@
       position: relative;
       z-index: 1;
     }
-    .tab-active-sol {
-      background: linear-gradient(135deg, #ffee00, #f5c400);
-      color: #02226F;
-      font-weight: 900;
-      box-shadow: 0 0 18px rgba(255, 238, 0, 0.35);
-    }
-    .tab-active-luna {
-      background: linear-gradient(135deg, #5d80d5, #3b5ec9);
-      color: #ffffff;
-      font-weight: 900;
-      box-shadow: 0 0 18px rgba(93, 128, 213, 0.45);
-    }
-    .tab-active-comp {
-      background: linear-gradient(135deg, #ffee00, #5d80d5);
-      color: #02226F;
-      font-weight: 900;
-      box-shadow: 0 0 18px rgba(255, 238, 0, 0.25);
-    }
     .astro-card {
       background: linear-gradient(160deg, rgba(8, 33, 96, 0.86), rgba(3, 15, 48, 0.92));
       border: 1px solid rgba(93, 128, 213, 0.32);
@@ -113,28 +95,14 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 border-b-2 border-astroyellow/80 bg-astronav/95 backdrop-blur-md shadow-lg shadow-blue-950/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <img src="assets/superastro-icon.png" alt="Logo oficial Súper Astro" class="h-10 w-10 rounded-xl object-contain shrink-0 astro-icon-float drop-shadow-[0_0_10px_rgba(255,238,0,0.4)]" />
-        <div>
-          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
-            Súper <span class="text-astroyellow">Astro</span> 2026
-          </h1>
-        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+          Estadística <span class="text-astroyellow">Súper Astro</span>
+        </h1>
       </div>
-
-      <!-- Selector global de lotería -->
-      <div class="inline-flex rounded-xl bg-slatebg/90 p-1 border border-astrosky/40 self-start md:self-auto shadow-inner" role="tablist">
-        <button id="btnTabSol" onclick="setMode('sol')" class="px-4 py-1.5 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
-          Astro Sol
-        </button>
-        <button id="btnTabLuna" onclick="setMode('luna')" class="px-4 py-1.5 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
-          Astro Luna
-        </button>
-        <button id="btnTabComp" onclick="setMode('comparativa')" class="px-4 py-1.5 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
-          Comparativa
-        </button>
-      </div>
+      <span id="metaGenerated" class="text-xs text-blue-200/80 hidden sm:inline"></span>
     </div>
   </header>
 
@@ -143,76 +111,97 @@
     <!-- Loading / Error Banner -->
     <div id="statusBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-rose-200 text-sm"></div>
 
-    <!-- 0. Top 3 Sugeridos por Probabilidad -->
+    <!-- 0. Top 3 Probables -->
     <section id="secPredicciones" class="astro-fade-up rounded-2xl border border-astroyellow/40 bg-gradient-to-br from-astronav/90 via-cardbg/90 to-slatebg/95 p-5 shadow-2xl shadow-blue-950/60">
       <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
         <h2 class="text-base sm:text-lg font-black text-white">
           Top 3 Probables <span class="text-astroyellow">(Siguiente Sorteo)</span>
         </h2>
-        <div class="flex items-center gap-3">
-          <div class="relative" id="rulesDropdownWrap">
-            <button
-              id="btnRulesToggle"
-              type="button"
-              onclick="toggleRulesMenu()"
-              class="inline-flex items-center gap-2 rounded-lg border border-astroyellow/50 bg-slatebg/90 hover:bg-blue-900/80 px-3 py-1.5 text-xs font-bold text-astroyellow transition-colors"
-            >
-              <span id="rulesBtnLabel">Reglas (6/6)</span>
-              <span class="text-[10px]">&#9662;</span>
-            </button>
-            <div
-              id="rulesMenu"
-              class="hidden absolute right-0 mt-2 w-60 rounded-xl border border-astrosky/50 bg-slatebg/95 backdrop-blur-md p-3 shadow-2xl shadow-blue-950/80 z-40 space-y-2"
-            >
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleFreq" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Frecuencia por posición</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleGap" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Atraso (Gaps)</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleParidad" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Paridad (P/I)</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleRango" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Rango (Bajos/Altos)</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleSuma" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Suma de cifras</span>
-              </label>
-              <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
-                <input type="checkbox" id="ruleUlt2" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
-                <span>Terminaciones (Ult2)</span>
-              </label>
-            </div>
+        <div class="relative" id="rulesDropdownWrap">
+          <button
+            id="btnRulesToggle"
+            type="button"
+            onclick="toggleRulesMenu()"
+            class="inline-flex items-center gap-2 rounded-lg border border-astroyellow/50 bg-slatebg/90 hover:bg-blue-900/80 px-3 py-1.5 text-xs font-bold text-astroyellow transition-colors"
+          >
+            <span id="rulesBtnLabel">Reglas (6/6)</span>
+            <span class="text-[10px]">&#9662;</span>
+          </button>
+          <div
+            id="rulesMenu"
+            class="hidden absolute right-0 mt-2 w-60 rounded-xl border border-astrosky/50 bg-slatebg/95 backdrop-blur-md p-3 shadow-2xl shadow-blue-950/80 z-40 space-y-2"
+          >
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleFreq" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Frecuencia por posición</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleGap" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Atraso (Gaps)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleParidad" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Paridad (P/I)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleRango" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Rango (Bajos/Altos)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleSuma" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Suma de cifras</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-blue-100 cursor-pointer hover:text-astroyellow">
+              <input type="checkbox" id="ruleUlt2" checked onchange="onRulesChange()" class="accent-astroyellow h-3.5 w-3.5 rounded" />
+              <span>Terminaciones (Ult2)</span>
+            </label>
           </div>
-          <span id="metaGenerated" class="text-xs text-blue-200/75"></span>
         </div>
       </div>
-      <div id="prediccionesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div id="prediccionesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- 1. Más Caídos por Temporada -->
-    <section id="secTemporadas" class="astro-fade-up rounded-2xl border border-astrosky/35 bg-cardbg/80 p-5 shadow-xl shadow-blue-950/50">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <h2 class="text-base sm:text-lg font-black text-white">Más Caídos por Temporada</h2>
-        <div class="inline-flex rounded-lg bg-slatebg/90 p-1 border border-astrosky/35 self-start sm:self-auto">
-          <button id="btnTempSol" onclick="setSeasonScope('sol')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Sol</button>
-          <button id="btnTempLuna" onclick="setSeasonScope('luna')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Luna</button>
-          <button id="btnTempAmbos" onclick="setSeasonScope('ambos')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Ambos</button>
-        </div>
-      </div>
-      <div id="temporadasGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- 2. Resumen General (KPIs) -->
+    <!-- 1. Resumen: Últimos Ganadores (Sol y Luna) -->
     <section id="secResumen" class="astro-fade-up">
-      <h2 class="text-base sm:text-lg font-black text-white mb-3">Resumen</h2>
-      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      <h2 class="text-base sm:text-lg font-black text-white mb-3">Últimos Resultados</h2>
+      <div id="kpiGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 2. Más Caídos por Temporada -->
+    <section id="secTemporadas" class="astro-fade-up rounded-2xl border border-astrosky/35 bg-cardbg/80 p-5 shadow-xl shadow-blue-950/50">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+        <h2 class="text-base sm:text-lg font-black text-white">Más Caídos por Temporada</h2>
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Periodo -->
+          <div class="inline-flex rounded-lg bg-slatebg/90 p-1 border border-astrosky/35">
+            <button id="btnPerSemana" onclick="setSeasonPeriod('semana')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Semana</button>
+            <button id="btnPerMes" onclick="setSeasonPeriod('mes')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Mes</button>
+            <button id="btnPerAnio" onclick="setSeasonPeriod('anio')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Año</button>
+            <button id="btnPerRango" onclick="setSeasonPeriod('rango')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Rango</button>
+          </div>
+          <!-- Lotería -->
+          <div class="inline-flex rounded-lg bg-slatebg/90 p-1 border border-astrosky/35">
+            <button id="btnTempSol" onclick="setSeasonScope('sol')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Sol</button>
+            <button id="btnTempLuna" onclick="setSeasonScope('luna')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Luna</button>
+            <button id="btnTempAmbos" onclick="setSeasonScope('ambos')" class="px-3 py-1 rounded-md text-xs font-bold transition-all">Ambos</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rango personalizado -->
+      <div id="seasonRangeWrap" class="hidden flex flex-wrap items-center gap-3 mb-4 p-3 rounded-xl bg-slatebg/80 border border-astrosky/30">
+        <div class="flex items-center gap-2">
+          <label for="seasonFrom" class="text-xs text-blue-200/80">Desde</label>
+          <input id="seasonFrom" type="date" onchange="renderTemporadas()" class="rounded-lg border border-astrosky/40 bg-cardbg px-2.5 py-1 text-xs text-white focus:border-astroyellow focus:outline-none" />
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="seasonTo" class="text-xs text-blue-200/80">Hasta</label>
+          <input id="seasonTo" type="date" onchange="renderTemporadas()" class="rounded-lg border border-astrosky/40 bg-cardbg px-2.5 py-1 text-xs text-white focus:border-astroyellow focus:outline-none" />
+        </div>
+        <span id="seasonRangeSummary" class="text-xs text-astroyellow font-bold"></span>
+      </div>
+
+      <div id="temporadasGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- 3. Consultor Interactivo -->
@@ -258,11 +247,9 @@
       <div id="consultorResult" class="mt-5 space-y-5 hidden"></div>
     </section>
 
-    <!-- 4. Gráficos Interactivos (Vista Individual) -->
-    <section id="secChartsSingle" class="space-y-6">
-      <h2 id="freqChartTitle" class="text-base sm:text-lg font-black text-white">
-        Frecuencia por Posición
-      </h2>
+    <!-- 4. Gráficos Unificados (Sol y Luna) -->
+    <section id="secChartsAll" class="space-y-6">
+      <h2 class="text-base sm:text-lg font-black text-white">Frecuencia por Posición (Sol vs Luna)</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-4">
           <h3 class="text-sm font-bold text-blue-100 mb-3">C1 (Miles)</h3>
@@ -282,56 +269,47 @@
         </div>
       </div>
 
-      <!-- Atrasos -->
-      <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-        <h3 class="text-sm sm:text-base font-black text-white mb-3">Atraso Actual (Gaps)</h3>
-        <div class="h-72"><canvas id="chartGaps"></canvas></div>
-      </div>
-
-      <!-- Suma, Paridad, Rango -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Suma (C1+C2+C3+C4)</h3>
-          <div class="h-64"><canvas id="chartSuma"></canvas></div>
-        </div>
-        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Paridad</h3>
-          <div class="h-64"><canvas id="chartParidad"></canvas></div>
-        </div>
-        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Rango (0–4 / 5–9)</h3>
-          <div class="h-64"><canvas id="chartRango"></canvas></div>
-        </div>
-      </div>
-
-      <!-- Top 15 Terminaciones -->
-      <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-        <h3 class="text-sm sm:text-base font-black text-white mb-3">Top 15 Terminaciones (Ult2)</h3>
-        <div class="h-64"><canvas id="chartUlt2"></canvas></div>
-      </div>
-    </section>
-
-    <!-- 4B. Gráficos Comparativa -->
-    <section id="secChartsComp" class="hidden space-y-6">
-      <h2 id="compChartTitle" class="text-base sm:text-lg font-black text-white">
-        Comparativa: Sol vs Luna
-      </h2>
+      <!-- Atrasos Sol y Luna -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Suma</h3>
+          <h3 class="text-sm sm:text-base font-black text-astroyellow mb-3">Atraso Actual — Astro Sol</h3>
+          <div class="h-64"><canvas id="chartGapsSol"></canvas></div>
+        </div>
+        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
+          <h3 class="text-sm sm:text-base font-black text-blue-300 mb-3">Atraso Actual — Astro Luna</h3>
+          <div class="h-64"><canvas id="chartGapsLuna"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Suma, Paridad, Rango, Chi2 (Sol vs Luna) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
+          <h3 class="text-sm font-black text-white mb-3">Suma (Sol vs Luna)</h3>
           <div class="h-64"><canvas id="chartCompSuma"></canvas></div>
         </div>
         <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Paridad</h3>
+          <h3 class="text-sm font-black text-white mb-3">Paridad (Sol vs Luna)</h3>
           <div class="h-64"><canvas id="chartCompParidad"></canvas></div>
         </div>
         <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Rango</h3>
+          <h3 class="text-sm font-black text-white mb-3">Rango (Sol vs Luna)</h3>
           <div class="h-64"><canvas id="chartCompRango"></canvas></div>
         </div>
         <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
-          <h3 class="text-sm font-black text-white mb-3">Chi-cuadrado (p-value)</h3>
+          <h3 class="text-sm font-black text-white mb-3">Chi-cuadrado p-value (Sol vs Luna)</h3>
           <div class="h-64"><canvas id="chartCompChi2"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Top 15 Terminaciones Sol y Luna -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
+          <h3 class="text-sm sm:text-base font-black text-astroyellow mb-3">Top 15 Ult2 — Astro Sol</h3>
+          <div class="h-64"><canvas id="chartUlt2Sol"></canvas></div>
+        </div>
+        <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
+          <h3 class="text-sm sm:text-base font-black text-blue-300 mb-3">Top 15 Ult2 — Astro Luna</h3>
+          <div class="h-64"><canvas id="chartUlt2Luna"></canvas></div>
         </div>
       </div>
     </section>
@@ -339,7 +317,13 @@
     <!-- 5. Tablas Estadísticas -->
     <section id="secStatsTables" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
       <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5 overflow-x-auto">
-        <h3 class="text-sm sm:text-base font-black text-white mb-3">Prueba Chi-cuadrado</h3>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm sm:text-base font-black text-white">Prueba Chi-cuadrado</h3>
+          <select id="selectLotChi2" onchange="renderChi2Table()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1 text-xs text-white">
+            <option value="sol">Astro Sol</option>
+            <option value="luna">Astro Luna</option>
+          </select>
+        </div>
         <table class="w-full text-sm text-left">
           <thead class="text-xs uppercase text-blue-200/75 border-b border-astrosky/30">
             <tr>
@@ -354,14 +338,20 @@
       </div>
 
       <div class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5 overflow-x-auto">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between gap-2 mb-3">
           <h3 class="text-sm sm:text-base font-black text-white">Frecuencias y Atrasos</h3>
-          <select id="selectPosTable" onchange="renderFreqTable()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1 text-xs text-white">
-            <option value="C1">C1 (Miles)</option>
-            <option value="C2">C2 (Centenas)</option>
-            <option value="C3">C3 (Decenas)</option>
-            <option value="C4">C4 (Unidades)</option>
-          </select>
+          <div class="flex items-center gap-2">
+            <select id="selectLotFreq" onchange="renderFreqTable()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1 text-xs text-white">
+              <option value="sol">Astro Sol</option>
+              <option value="luna">Astro Luna</option>
+            </select>
+            <select id="selectPosTable" onchange="renderFreqTable()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1 text-xs text-white">
+              <option value="C1">C1</option>
+              <option value="C2">C2</option>
+              <option value="C3">C3</option>
+              <option value="C4">C4</option>
+            </select>
+          </div>
         </div>
         <table class="w-full text-sm text-left">
           <thead class="text-xs uppercase text-blue-200/75 border-b border-astrosky/30">
@@ -378,20 +368,25 @@
       </div>
     </section>
 
-    <!-- 6. Historial de Sorteos -->
+    <!-- 6. Historial Unificado 2026 -->
     <section id="secDrawsTable" class="rounded-2xl border border-astrosky/30 bg-cardbg/70 p-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
         <div>
-          <h3 id="drawsTableTitle" class="text-sm sm:text-base font-black text-white">Historial 2026</h3>
+          <h3 class="text-sm sm:text-base font-black text-white">Historial 2026</h3>
           <p id="drawsCountLabel" class="text-xs text-blue-200/75 mt-0.5">Cargando...</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <select id="filterLot" onchange="renderDrawsTable()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1.5 text-sm text-white">
+            <option value="">Sol y Luna</option>
+            <option value="Sol">Solo Sol</option>
+            <option value="Luna">Solo Luna</option>
+          </select>
           <input
             id="filterSearch"
             type="text"
             placeholder="Buscar número, fecha..."
             oninput="renderDrawsTable()"
-            class="rounded-lg border border-astrosky/40 bg-slatebg px-3 py-1.5 text-sm text-white placeholder-blue-300/45 focus:border-astroyellow focus:outline-none w-52"
+            class="rounded-lg border border-astrosky/40 bg-slatebg px-3 py-1.5 text-sm text-white placeholder-blue-300/45 focus:border-astroyellow focus:outline-none w-48"
           />
           <input
             id="filterUlt2"
@@ -399,7 +394,7 @@
             maxlength="2"
             placeholder="Ult2"
             oninput="renderDrawsTable()"
-            class="rounded-lg border border-astrosky/40 bg-slatebg px-3 py-1.5 text-sm text-white placeholder-blue-300/45 focus:border-astroyellow focus:outline-none w-24"
+            class="rounded-lg border border-astrosky/40 bg-slatebg px-3 py-1.5 text-sm text-white placeholder-blue-300/45 focus:border-astroyellow focus:outline-none w-20"
           />
           <select id="filterParidad" onchange="renderDrawsTable()" class="rounded-lg border border-astrosky/40 bg-slatebg px-2.5 py-1.5 text-sm text-white">
             <option value="">Paridad</option>
@@ -416,6 +411,7 @@
         <table class="w-full text-sm text-left">
           <thead class="sticky top-0 bg-slatebg text-xs uppercase text-blue-200/75 border-b border-astrosky/30">
             <tr>
+              <th class="py-2.5 px-3 sortable" onclick="sortDraws('Loteria')">Lotería</th>
               <th class="py-2.5 px-3 sortable" onclick="sortDraws('Fecha')">Fecha</th>
               <th class="py-2.5 px-3 sortable" onclick="sortDraws('Sorteo')">Sorteo</th>
               <th class="py-2.5 px-3 sortable text-center" onclick="sortDraws('Numero')">Número</th>
@@ -436,7 +432,7 @@
   </main>
 
   <footer class="border-t border-astrosky/30 py-5 text-center text-xs text-blue-200/60">
-    Súper Astro 2026 · superastro.com.co
+    Estadística Súper Astro · superastro.com.co
   </footer>
 
   <script src="app.js"></script>

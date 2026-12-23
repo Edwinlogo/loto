@@ -81,6 +81,7 @@ function quickAnalyze(numero, scope) {
 }
 
 let seasonScope = 'sol';
+let seasonPeriod = 'mes'; // 'semana' | 'mes' | 'anio' | 'rango'
 
 function setSeasonScope(scope) {
   seasonScope = scope;
@@ -92,57 +93,110 @@ function setSeasonScope(scope) {
   renderTemporadas();
 }
 
+function setSeasonPeriod(period) {
+  seasonPeriod = period;
+  const active = 'px-3 py-1 rounded-md text-xs font-black bg-astroyellow text-astroblue';
+  const inactive = 'px-3 py-1 rounded-md text-xs font-bold text-blue-200 hover:text-astroyellow';
+  document.getElementById('btnPerSemana').className = period === 'semana' ? active : inactive;
+  document.getElementById('btnPerMes').className = period === 'mes' ? active : inactive;
+  document.getElementById('btnPerAnio').className = period === 'anio' ? active : inactive;
+  document.getElementById('btnPerRango').className = period === 'rango' ? active : inactive;
+  document.getElementById('seasonRangeWrap').classList.toggle('hidden', period !== 'rango');
+  renderTemporadas();
+}
+
+function shiftIsoDate(isoDate, deltaDays) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+  return dt.toISOString().slice(0, 10);
+}
+
 function renderTemporadas() {
   const grid = document.getElementById('temporadasGrid');
-  if (!grid || !DATA || !DATA.temporadas) return;
-  const list = DATA.temporadas[seasonScope] || [];
+  if (!grid || !DATA) return;
+
+  const base = seasonScope === 'sol'
+    ? DATA.sol.sorteos
+    : (seasonScope === 'luna' ? DATA.luna.sorteos : [...DATA.sol.sorteos, ...DATA.luna.sorteos]);
+
+  if (!base.length) {
+    grid.innerHTML = '';
+    return;
+  }
+
+  const maxDate = base.reduce((acc, s) => (s.Fecha > acc ? s.Fecha : acc), base[0].Fecha);
+  let filtered = base;
+
+  if (seasonPeriod === 'semana') {
+    const cutoff = shiftIsoDate(maxDate, -6);
+    filtered = base.filter((s) => s.Fecha >= cutoff);
+  } else if (seasonPeriod === 'mes') {
+    const cutoff = shiftIsoDate(maxDate, -29);
+    filtered = base.filter((s) => s.Fecha >= cutoff);
+  } else if (seasonPeriod === 'rango') {
+    const fromVal = document.getElementById('seasonFrom')?.value || '';
+    const toVal = document.getElementById('seasonTo')?.value || '';
+    filtered = base.filter((s) => (!fromVal || s.Fecha >= fromVal) && (!toVal || s.Fecha <= toVal));
+    const sumEl = document.getElementById('seasonRangeSummary');
+    if (sumEl) sumEl.textContent = `${filtered.length} sorteos`;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="col-span-full text-center text-xs text-blue-200/75 py-4">Sin sorteos en el periodo seleccionado.</p>';
+    return;
+  }
+
+  const countMap = (extract) => {
+    const map = {};
+    for (const s of filtered) {
+      const k = extract(s);
+      map[k] = (map[k] || 0) + 1;
+    }
+    return Object.entries(map)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 8);
+  };
+
+  const top4 = countMap((s) => s.Numero);
+  const top3 = countMap((s) => s.Numero.slice(1, 4));
+  const top2 = countMap((s) => s.Ult2);
   const analyzeScope = seasonScope === 'ambos' ? 'ambas' : seasonScope;
 
-  grid.innerHTML = list.map((t) => {
-    const numsHtml = t.numeros_top.map((item) => {
-      const repeated = item.veces > 1;
+  const categories = [
+    { title: '4 Cifras', items: top4, clickable: true },
+    { title: 'Últimas 3', items: top3, clickable: false },
+    { title: 'Últimas 2', items: top2, clickable: false },
+  ];
+
+  grid.innerHTML = categories.map((cat) => {
+    const itemsHtml = cat.items.map(([val, cnt]) => {
+      const repeated = cnt > 1;
       const cls = repeated
         ? 'bg-astroyellow text-astroblue font-black border-astroyellow'
         : 'bg-slatebg/90 text-white font-bold border-astrosky/35 hover:border-astroyellow/60';
+      if (cat.clickable) {
+        return `
+          <button
+            type="button"
+            onclick="quickAnalyze('${val}', '${analyzeScope}')"
+            class="px-3 py-1.5 rounded-lg border text-xs font-mono tracking-wider transition-colors ${cls}"
+          >${val} <span class="opacity-75">(${cnt}x)</span></button>
+        `;
+      }
       return `
-        <button
-          type="button"
-          onclick="quickAnalyze('${item.numero}', '${analyzeScope}')"
-          class="px-2.5 py-1 rounded-lg border text-xs font-mono transition-colors ${cls}"
-        >${item.numero} <span class="opacity-75">(${item.veces}x)</span></button>
+        <span class="px-3 py-1.5 rounded-lg border text-xs font-mono tracking-wider ${cls}">
+          ${val} <span class="opacity-75">(${cnt}x)</span>
+        </span>
       `;
     }).join('');
 
-    const ult2Html = t.terminaciones_top.map((u) => `
-      <span class="px-2 py-0.5 rounded bg-blue-950/90 border border-astrosky/30 text-[11px] font-mono text-blue-100">
-        ${u.terminacion} <b class="text-astroyellow">${u.veces}x</b>
-      </span>
-    `).join('');
-
-    const digHtml = t.digitos_top.map((d) => `
-      <span class="text-[11px] font-mono text-blue-200/80">${d.posicion}:<b class="text-white">${d.digito}</b></span>
-    `).join('');
-
     return `
-      <div class="astro-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+      <div class="astro-card rounded-2xl p-4 flex flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-sm font-black text-white">${t.nombre}</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slatebg/90 border border-astrosky/35 text-blue-200">${t.total_sorteos} sorteos</span>
+          <span class="text-sm font-black text-white">${cat.title}</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slatebg/90 border border-astrosky/35 text-blue-200">${filtered.length} sorteos</span>
         </div>
-
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-blue-300/70 mb-1.5">Números</p>
-          <div class="flex flex-wrap gap-1.5">${numsHtml}</div>
-        </div>
-
-        <div>
-          <p class="text-[10px] uppercase tracking-wider text-blue-300/70 mb-1.5">Terminaciones (Ult2)</p>
-          <div class="flex flex-wrap gap-1.5">${ult2Html}</div>
-        </div>
-
-        <div class="flex items-center justify-between border-t border-astrosky/20 pt-2">
-          ${digHtml}
-        </div>
+        <div class="flex flex-wrap gap-2">${itemsHtml}</div>
       </div>
     `;
   }).join('');
@@ -383,31 +437,33 @@ function renderPredicciones() {
     if (!p) return '';
 
     const opcionesHtml = p.opciones.map((opt) => {
-      const probsHtml = opt.posiciones.map((pos) => `
-        <span class="font-mono text-[11px] font-bold ${cfg.accent}">${pos.probabilidad_pct.toFixed(1)}%</span>
+      const colsHtml = opt.posiciones.map((pos) => `
+        <div class="flex flex-col items-center justify-center">
+          <span class="font-mono text-2xl sm:text-3xl font-black text-white astro-num-glow leading-none">${pos.digito}</span>
+          <span class="font-mono text-[11px] font-bold ${cfg.accent} mt-1.5">${pos.probabilidad_pct.toFixed(1)}%</span>
+        </div>
       `).join('');
 
       return `
         <button
           type="button"
           onclick="quickAnalyze('${opt.numero}', '${cfg.scope}')"
-          class="w-full rounded-xl border ${cfg.optBtn} px-3 py-3 text-center transition-all duration-200 hover:scale-[1.02]"
+          class="w-full rounded-xl border ${cfg.optBtn} px-4 py-3.5 text-center transition-all duration-200 hover:scale-[1.02]"
         >
-          <span class="block font-mono text-2xl sm:text-3xl font-black tracking-[0.22em] text-white astro-num-glow">${opt.numero}</span>
-          <div class="grid grid-cols-4 gap-1 mt-1.5 pt-1.5 border-t border-astrosky/20">
-            ${probsHtml}
+          <div class="grid grid-cols-4 gap-3">
+            ${colsHtml}
           </div>
         </button>
       `;
     }).join('');
 
     return `
-      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col gap-3">
+      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-2">
           <span class="font-black text-sm ${cfg.accent}">${p.nombre}</span>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
         </div>
-        <div class="flex flex-col gap-2.5">
+        <div class="flex flex-col gap-3">
           ${opcionesHtml}
         </div>
       </div>
@@ -423,36 +479,26 @@ async function init() {
     DATA = await res.json();
     const fechaGen = formatFechaLarga(DATA.metadata.generado_en.slice(0, 10));
     document.getElementById('metaGenerated').textContent = fechaGen;
+
+    const fromInput = document.getElementById('seasonFrom');
+    const toInput = document.getElementById('seasonTo');
+    if (fromInput && toInput) {
+      fromInput.value = DATA.sol.kpis.fecha_inicio;
+      toInput.value = DATA.sol.kpis.fecha_fin;
+    }
+
     renderPredicciones();
+    renderKPIs();
+    setSeasonPeriod('mes');
     setSeasonScope('sol');
-    setMode('sol');
+    renderAllCharts();
+    renderChi2Table();
+    renderFreqTable();
+    renderDrawsTable();
   } catch (err) {
     const banner = document.getElementById('statusBanner');
     banner.textContent = `Error cargando datos (${err.message}).`;
     banner.classList.remove('hidden');
-  }
-}
-
-function setMode(mode) {
-  currentMode = mode;
-  document.getElementById('btnTabSol').className = 'px-4 py-1.5 rounded-lg text-sm transition-all duration-300 ' + (mode === 'sol' ? 'tab-active-sol' : 'text-blue-100 hover:text-astroyellow');
-  document.getElementById('btnTabLuna').className = 'px-4 py-1.5 rounded-lg text-sm transition-all duration-300 ' + (mode === 'luna' ? 'tab-active-luna' : 'text-blue-100 hover:text-astroyellow');
-  document.getElementById('btnTabComp').className = 'px-4 py-1.5 rounded-lg text-sm transition-all duration-300 ' + (mode === 'comparativa' ? 'tab-active-comp' : 'text-blue-100 hover:text-astroyellow');
-
-  const isComp = mode === 'comparativa';
-  document.getElementById('secChartsSingle').classList.toggle('hidden', isComp);
-  document.getElementById('secChartsComp').classList.toggle('hidden', !isComp);
-  document.getElementById('secStatsTables').classList.toggle('hidden', isComp);
-  document.getElementById('secDrawsTable').classList.toggle('hidden', isComp);
-
-  renderKPIs();
-  if (isComp) {
-    renderComparativeCharts();
-  } else {
-    renderSingleCharts();
-    renderChi2Table();
-    renderFreqTable();
-    renderDrawsTable();
   }
 }
 
@@ -465,247 +511,96 @@ function destroyChart(id) {
 
 function renderKPIs() {
   const grid = document.getElementById('kpiGrid');
-  if (currentMode === 'comparativa') {
-    const s = DATA.sol.kpis;
-    const l = DATA.luna.kpis;
-    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-    grid.innerHTML = `
-      <div class="astro-card rounded-2xl border-astroyellow/40 p-5">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-astroyellow font-black text-base">Astro Sol (N=${s.total_sorteos})</span>
-          <span class="font-mono text-xl font-black text-astroblue bg-astroyellow px-3 py-1 rounded-lg">${s.ultimo_sorteo.numero}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-blue-100">
-          <div><span class="text-blue-300/70 block">Desde</span>${formatFechaLarga(s.fecha_inicio)}</div>
-          <div><span class="text-blue-300/70 block">Hasta</span>${formatFechaLarga(s.fecha_fin)}</div>
-          <div><span class="text-blue-300/70 block">Suma prom.</span><b class="text-white">${s.suma_promedio}</b> (teórico 18)</div>
-          <div><span class="text-blue-300/70 block">Chi-cuadrado</span><b class="text-emerald-400">${s.chi2_resumen}</b></div>
-        </div>
-      </div>
-      <div class="astro-card rounded-2xl border-astrosky/50 p-5">
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-blue-300 font-black text-base">Astro Luna (N=${l.total_sorteos})</span>
-          <span class="font-mono text-xl font-black text-white bg-astrosky/40 px-3 py-1 rounded-lg">${l.ultimo_sorteo.numero}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-blue-100">
-          <div><span class="text-blue-300/70 block">Desde</span>${formatFechaLarga(l.fecha_inicio)}</div>
-          <div><span class="text-blue-300/70 block">Hasta</span>${formatFechaLarga(l.fecha_fin)}</div>
-          <div><span class="text-blue-300/70 block">Suma prom.</span><b class="text-white">${l.suma_promedio}</b> (teórico 18)</div>
-          <div><span class="text-blue-300/70 block">Chi-cuadrado</span><b class="text-emerald-400">${l.chi2_resumen}</b></div>
-        </div>
-      </div>
-    `;
-    return;
-  }
-
-  const k = DATA[currentMode].kpis;
-  const accent = currentMode === 'sol' ? 'text-astroyellow' : 'text-blue-300';
-  grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4';
+  const s = DATA.sol.kpis.ultimo_sorteo;
+  const l = DATA.luna.kpis.ultimo_sorteo;
   grid.innerHTML = `
-    <div class="astro-card rounded-2xl p-4">
-      <p class="text-xs text-blue-200/75">Rango</p>
-      <p class="text-xs font-bold text-white mt-1.5">${formatFechaLarga(k.fecha_inicio)}</p>
-      <p class="text-xs text-astroyellow font-semibold mt-1">${formatFechaLarga(k.fecha_fin)}</p>
+    <div class="astro-card rounded-2xl border-astroyellow/45 p-5 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-black uppercase tracking-wider text-astroyellow">Último — Astro Sol</p>
+        <p class="text-xs text-blue-200/80 mt-1">${formatFechaLarga(s.fecha)}</p>
+        <p class="text-[11px] text-blue-300/65 mt-0.5">Sorteo #${s.sorteo}</p>
+      </div>
+      <p class="font-mono text-4xl font-black tracking-[0.2em] text-astroyellow astro-num-glow">${s.numero}</p>
     </div>
-    <div class="astro-card rounded-2xl p-4">
-      <p class="text-xs text-blue-200/75">Sorteos</p>
-      <p class="text-2xl font-black ${accent} mt-1">${k.total_sorteos}</p>
-    </div>
-    <div class="astro-card rounded-2xl p-4">
-      <p class="text-xs text-blue-200/75">Suma prom.</p>
-      <p class="text-2xl font-black text-white mt-1">${k.suma_promedio}</p>
-      <p class="text-xs text-blue-200/75">Teórico 18.0</p>
-    </div>
-    <div class="astro-card rounded-2xl p-4">
-      <p class="text-xs text-blue-200/75">Último</p>
-      <p class="text-2xl font-mono font-black ${accent} astro-num-glow tracking-widest mt-1">${k.ultimo_sorteo.numero}</p>
-      <p class="text-[11px] text-blue-200/70 mt-0.5">${formatFechaLarga(k.ultimo_sorteo.fecha)}</p>
-    </div>
-    <div class="astro-card rounded-2xl p-4">
-      <p class="text-xs text-blue-200/75">Chi-cuadrado</p>
-      <p class="text-sm font-bold ${k.chi2_normales === 4 ? 'text-emerald-400' : 'text-astroyellow'} mt-1.5">${k.chi2_resumen}</p>
+    <div class="astro-card rounded-2xl border-astrosky/55 p-5 flex items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-black uppercase tracking-wider text-blue-300">Último — Astro Luna</p>
+        <p class="text-xs text-blue-200/80 mt-1">${formatFechaLarga(l.fecha)}</p>
+        <p class="text-[11px] text-blue-300/65 mt-0.5">Sorteo #${l.sorteo}</p>
+      </div>
+      <p class="font-mono text-4xl font-black tracking-[0.2em] text-blue-200 astro-num-glow">${l.numero}</p>
     </div>
   `;
 }
 
-function renderSingleCharts() {
-  const lot = DATA[currentMode];
-  const palette = COLORS[currentMode];
+function renderAllCharts() {
+  const sol = DATA.sol;
+  const luna = DATA.luna;
   const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  const esperado = +(lot.kpis.total_sorteos / 10).toFixed(1);
 
-  const freqTitle = document.getElementById('freqChartTitle');
-  if (freqTitle) {
-    freqTitle.textContent = `Frecuencia por Posición (Esperado: ${esperado})`;
-  }
-
-  // 1. Frecuencias C1..C4 con línea de referencia dinámica
+  // 1. Frecuencias C1..C4 (Sol vs Luna)
   ['C1', 'C2', 'C3', 'C4'].forEach((pos) => {
     const canvasId = `chartFreq${pos}`;
     destroyChart(canvasId);
-    const items = lot.frecuencia_por_posicion[pos];
-    const counts = items.map((x) => x.Frecuencia);
-    const maxCount = Math.max(...counts, esperado);
     charts[canvasId] = new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: {
         labels: digits,
-        datasets: [{
-          label: 'Frecuencia',
-          data: counts,
-          backgroundColor: palette.soft,
-          borderColor: palette.border,
-          borderWidth: 1,
-          borderRadius: 6,
-        }],
+        datasets: [
+          {
+            label: 'Astro Sol',
+            data: sol.frecuencia_por_posicion[pos].map((x) => x.Frecuencia),
+            backgroundColor: COLORS.sol.soft,
+            borderColor: COLORS.sol.border,
+            borderWidth: 1,
+            borderRadius: 4,
+          },
+          {
+            label: 'Astro Luna',
+            data: luna.frecuencia_por_posicion[pos].map((x) => x.Frecuencia),
+            backgroundColor: COLORS.luna.soft,
+            borderColor: COLORS.luna.border,
+            borderWidth: 1,
+            borderRadius: 4,
+          },
+        ],
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          annotation: {
-            annotations: {
-              expectedLine: {
-                type: 'line',
-                yMin: esperado,
-                yMax: esperado,
-                borderColor: '#f43f5e',
-                borderWidth: 2,
-                borderDash: [6, 4],
-                label: {
-                  display: true,
-                  content: `Esperado (${esperado})`,
-                  position: 'end',
-                  backgroundColor: 'rgba(244, 63, 94, 0.85)',
-                  color: '#fff',
-                  font: { size: 10 },
-                },
-              },
-            },
-          },
-        },
-        scales: { y: { beginAtZero: true, suggestedMax: Math.ceil(maxCount * 1.15) } },
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true } },
       },
     });
   });
 
-  // 2. Atrasos (Gaps) por dígito y posición
-  destroyChart('chartGaps');
-  charts.chartGaps = new Chart(document.getElementById('chartGaps'), {
-    type: 'bar',
-    data: {
-      labels: digits,
-      datasets: ['C1', 'C2', 'C3', 'C4'].map((pos, idx) => ({
-        label: pos,
-        data: lot.frecuencia_por_posicion[pos].map((x) => x.Atraso_Actual),
-        backgroundColor: COLORS.pos[idx],
-        borderRadius: 4,
-      })),
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { position: 'top' } },
-      scales: { y: { beginAtZero: true, title: { display: true, text: 'Sorteos sin salir' } } },
-    },
+  // 2. Atrasos Sol y Luna
+  [
+    { id: 'chartGapsSol', lot: sol },
+    { id: 'chartGapsLuna', lot: luna },
+  ].forEach(({ id, lot }) => {
+    destroyChart(id);
+    charts[id] = new Chart(document.getElementById(id), {
+      type: 'bar',
+      data: {
+        labels: digits,
+        datasets: ['C1', 'C2', 'C3', 'C4'].map((pos, idx) => ({
+          label: pos,
+          data: lot.frecuencia_por_posicion[pos].map((x) => x.Atraso_Actual),
+          backgroundColor: COLORS.pos[idx],
+          borderRadius: 4,
+        })),
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true } },
+      },
+    });
   });
 
-  // 3. Histograma de Suma
-  destroyChart('chartSuma');
-  charts.chartSuma = new Chart(document.getElementById('chartSuma'), {
-    type: 'bar',
-    data: {
-      labels: lot.suma_dist.map((x) => String(x.Suma)),
-      datasets: [{
-        label: 'Sorteos',
-        data: lot.suma_dist.map((x) => x.Frecuencia),
-        backgroundColor: palette.soft,
-        borderColor: palette.border,
-        borderWidth: 1,
-        borderRadius: 4,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true } },
-    },
-  });
-
-  // 4. Paridad
-  destroyChart('chartParidad');
-  charts.chartParidad = new Chart(document.getElementById('chartParidad'), {
-    type: 'bar',
-    data: {
-      labels: lot.paridad_dist.map((x) => x.Patron),
-      datasets: [{
-        label: 'Frecuencia',
-        data: lot.paridad_dist.map((x) => x.Frecuencia),
-        backgroundColor: ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#f87171'],
-        borderRadius: 6,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true } },
-    },
-  });
-
-  // 5. Rango
-  destroyChart('chartRango');
-  charts.chartRango = new Chart(document.getElementById('chartRango'), {
-    type: 'bar',
-    data: {
-      labels: lot.rango_dist.map((x) => x.Patron),
-      datasets: [{
-        label: 'Frecuencia',
-        data: lot.rango_dist.map((x) => x.Frecuencia),
-        backgroundColor: ['#a78bfa', '#60a5fa', '#2dd4bf', '#f59e0b', '#fb7185'],
-        borderRadius: 6,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true } },
-    },
-  });
-
-  // 6. Top 15 Terminaciones (Ult2)
-  destroyChart('chartUlt2');
-  const top15 = lot.ult2.slice(0, 15);
-  charts.chartUlt2 = new Chart(document.getElementById('chartUlt2'), {
-    type: 'bar',
-    data: {
-      labels: top15.map((x) => x.Terminacion),
-      datasets: [{
-        label: 'Apariciones',
-        data: top15.map((x) => x.Frecuencia),
-        backgroundColor: palette.soft,
-        borderColor: palette.border,
-        borderWidth: 1,
-        borderRadius: 6,
-      }],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
-    },
-  });
-}
-
-function renderComparativeCharts() {
-  const sol = DATA.sol;
-  const luna = DATA.luna;
-
-  // Suma comparativa
+  // 3. Suma comparativa
   const allSums = Array.from(new Set([
     ...sol.suma_dist.map((x) => x.Suma),
     ...luna.suma_dist.map((x) => x.Suma),
@@ -719,14 +614,14 @@ function renderComparativeCharts() {
     data: {
       labels: allSums.map(String),
       datasets: [
-        { label: 'Astro Sol', data: allSums.map((s) => solSumMap[s] || 0), borderColor: COLORS.sol.main, backgroundColor: 'rgba(245,158,11,0.15)', tension: 0.3, fill: true },
-        { label: 'Astro Luna', data: allSums.map((s) => lunaSumMap[s] || 0), borderColor: COLORS.luna.main, backgroundColor: 'rgba(99,102,241,0.15)', tension: 0.3, fill: true },
+        { label: 'Astro Sol', data: allSums.map((s) => solSumMap[s] || 0), borderColor: COLORS.sol.main, backgroundColor: 'rgba(255,238,0,0.14)', tension: 0.3, fill: true },
+        { label: 'Astro Luna', data: allSums.map((s) => lunaSumMap[s] || 0), borderColor: COLORS.luna.main, backgroundColor: 'rgba(93,128,213,0.18)', tension: 0.3, fill: true },
       ],
     },
     options: { responsive: true, maintainAspectRatio: false },
   });
 
-  // Paridad comparativa
+  // 4. Paridad comparativa
   destroyChart('chartCompParidad');
   charts.chartCompParidad = new Chart(document.getElementById('chartCompParidad'), {
     type: 'bar',
@@ -740,7 +635,7 @@ function renderComparativeCharts() {
     options: { responsive: true, maintainAspectRatio: false },
   });
 
-  // Rango comparativo
+  // 5. Rango comparativo
   destroyChart('chartCompRango');
   charts.chartCompRango = new Chart(document.getElementById('chartCompRango'), {
     type: 'bar',
@@ -754,7 +649,7 @@ function renderComparativeCharts() {
     options: { responsive: true, maintainAspectRatio: false },
   });
 
-  // Chi2 p-values comparativos
+  // 6. Chi2 p-values comparativos
   destroyChart('chartCompChi2');
   charts.chartCompChi2 = new Chart(document.getElementById('chartCompChi2'), {
     type: 'bar',
@@ -786,17 +681,47 @@ function renderComparativeCharts() {
       scales: { y: { beginAtZero: true, max: 1 } },
     },
   });
+
+  // 7. Top 15 Ult2 Sol y Luna
+  [
+    { id: 'chartUlt2Sol', lot: sol, pal: COLORS.sol },
+    { id: 'chartUlt2Luna', lot: luna, pal: COLORS.luna },
+  ].forEach(({ id, lot, pal }) => {
+    destroyChart(id);
+    const top15 = lot.ult2.slice(0, 15);
+    charts[id] = new Chart(document.getElementById(id), {
+      type: 'bar',
+      data: {
+        labels: top15.map((x) => x.Terminacion),
+        datasets: [{
+          label: 'Apariciones',
+          data: top15.map((x) => x.Frecuencia),
+          backgroundColor: pal.soft,
+          borderColor: pal.border,
+          borderWidth: 1,
+          borderRadius: 6,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } },
+      },
+    });
+  });
 }
 
 function renderChi2Table() {
-  const rows = DATA[currentMode].chi2;
+  const lotKey = document.getElementById('selectLotChi2')?.value || 'sol';
+  const rows = DATA[lotKey].chi2;
   document.getElementById('tbodyChi2').innerHTML = rows.map((r) => {
     const isNormal = r.Interpretacion === 'Normal';
     const badge = isNormal
       ? '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300">Normal</span>'
-      : '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-rose-500/20 text-rose-300">Desviación significativa</span>';
+      : '<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-rose-500/20 text-rose-300">Desviación</span>';
     return `
-      <tr class="hover:bg-slate-800/40">
+      <tr class="hover:bg-blue-900/30">
         <td class="py-2.5 px-3 font-medium text-white">${r.Descripcion}</td>
         <td class="py-2.5 px-3 text-right font-mono">${r.Chi2_Estadistico.toFixed(4)}</td>
         <td class="py-2.5 px-3 text-right font-mono">${r.P_Value.toFixed(4)}</td>
@@ -807,8 +732,9 @@ function renderChi2Table() {
 }
 
 function renderFreqTable() {
+  const lotKey = document.getElementById('selectLotFreq')?.value || 'sol';
   const pos = document.getElementById('selectPosTable').value;
-  const lot = DATA[currentMode];
+  const lot = DATA[lotKey];
   const esperado = +(lot.kpis.total_sorteos / 10).toFixed(1);
   const thDiff = document.getElementById('thDiffEsperado');
   if (thDiff) thDiff.textContent = `Dif. vs ${esperado}`;
@@ -818,12 +744,12 @@ function renderFreqTable() {
     const diffClass = r.Diferencia > 0 ? 'text-emerald-400' : (r.Diferencia < 0 ? 'text-rose-400' : 'text-slate-400');
     const diffSign = r.Diferencia > 0 ? '+' : '';
     return `
-      <tr class="hover:bg-slate-800/40">
+      <tr class="hover:bg-blue-900/30">
         <td class="py-2 px-3 text-center font-mono font-bold text-white">${r.Digito}</td>
         <td class="py-2 px-3 text-right font-mono">${r.Frecuencia}</td>
-        <td class="py-2 px-3 text-right font-mono text-slate-300">${r.Porcentaje.toFixed(1)}%</td>
+        <td class="py-2 px-3 text-right font-mono text-blue-100">${r.Porcentaje.toFixed(1)}%</td>
         <td class="py-2 px-3 text-right font-mono ${diffClass}">${diffSign}${r.Diferencia}</td>
-        <td class="py-2 px-3 text-right font-mono ${r.Atraso_Actual >= 20 ? 'text-amber-400 font-bold' : 'text-slate-200'}">${r.Atraso_Actual}</td>
+        <td class="py-2 px-3 text-right font-mono ${r.Atraso_Actual >= 20 ? 'text-astroyellow font-bold' : 'text-blue-100'}">${r.Atraso_Actual}</td>
       </tr>
     `;
   }).join('');
@@ -834,18 +760,27 @@ function sortDraws(col) {
     sortAsc = !sortAsc;
   } else {
     sortCol = col;
-    sortAsc = col === 'Numero' || col === 'Ult2';
+    sortAsc = col === 'Numero' || col === 'Ult2' || col === 'Loteria';
   }
   renderDrawsTable();
 }
 
 function renderDrawsTable() {
+  const lotFilter = document.getElementById('filterLot')?.value || '';
   const q = document.getElementById('filterSearch').value.trim().toLowerCase();
   const u2 = document.getElementById('filterUlt2').value.trim();
   const par = document.getElementById('filterParidad').value;
 
-  const total = DATA[currentMode].sorteos.length;
-  let rows = [...DATA[currentMode].sorteos];
+  const combined = [
+    ...DATA.sol.sorteos.map((s) => ({ ...s, Loteria: 'Sol' })),
+    ...DATA.luna.sorteos.map((s) => ({ ...s, Loteria: 'Luna' })),
+  ];
+  const total = combined.length;
+
+  let rows = combined;
+  if (lotFilter) {
+    rows = rows.filter((r) => r.Loteria === lotFilter);
+  }
   if (q) {
     rows = rows.filter((r) =>
       r.Numero.includes(q)
@@ -874,22 +809,29 @@ function renderDrawsTable() {
   });
 
   document.getElementById('drawsCountLabel').textContent = `Mostrando ${rows.length} de ${total} registros`;
-  const accent = currentMode === 'sol' ? 'text-amber-300' : 'text-indigo-300';
-  document.getElementById('tbodyDraws').innerHTML = rows.map((r) => `
-    <tr class="hover:bg-slate-800/40">
-      <td class="py-2 px-3 text-xs text-slate-300 whitespace-nowrap">${formatFechaLarga(r.Fecha)}</td>
-      <td class="py-2 px-3 font-mono text-xs text-slate-400">${r.Sorteo}</td>
-      <td class="py-2 px-3 text-center font-mono font-bold text-base tracking-widest ${accent}">${r.Numero}</td>
-      <td class="py-2 px-2 text-center font-mono text-slate-300">${r.C1}</td>
-      <td class="py-2 px-2 text-center font-mono text-slate-300">${r.C2}</td>
-      <td class="py-2 px-2 text-center font-mono text-slate-300">${r.C3}</td>
-      <td class="py-2 px-2 text-center font-mono text-slate-300">${r.C4}</td>
-      <td class="py-2 px-3 text-center font-mono font-semibold text-sky-300">${r.Ult2}</td>
-      <td class="py-2 px-3 text-right font-mono text-white">${r.Suma}</td>
-      <td class="py-2 px-3 text-center text-xs"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200">${r.Paridad}</span></td>
-      <td class="py-2 px-3 text-center text-xs"><span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200">${r.Rango}</span></td>
-    </tr>
-  `).join('');
+  document.getElementById('tbodyDraws').innerHTML = rows.map((r) => {
+    const isSol = r.Loteria === 'Sol';
+    const lotBadge = isSol
+      ? '<span class="px-2 py-0.5 rounded bg-astroyellow/20 text-astroyellow font-bold text-xs">Sol</span>'
+      : '<span class="px-2 py-0.5 rounded bg-astrosky/30 text-blue-200 font-bold text-xs">Luna</span>';
+    const numColor = isSol ? 'text-astroyellow' : 'text-blue-200';
+    return `
+      <tr class="hover:bg-blue-900/30">
+        <td class="py-2 px-3">${lotBadge}</td>
+        <td class="py-2 px-3 text-xs text-blue-100 whitespace-nowrap">${formatFechaLarga(r.Fecha)}</td>
+        <td class="py-2 px-3 font-mono text-xs text-blue-300/75">${r.Sorteo}</td>
+        <td class="py-2 px-3 text-center font-mono font-bold text-base tracking-widest ${numColor}">${r.Numero}</td>
+        <td class="py-2 px-2 text-center font-mono text-blue-100">${r.C1}</td>
+        <td class="py-2 px-2 text-center font-mono text-blue-100">${r.C2}</td>
+        <td class="py-2 px-2 text-center font-mono text-blue-100">${r.C3}</td>
+        <td class="py-2 px-2 text-center font-mono text-blue-100">${r.C4}</td>
+        <td class="py-2 px-3 text-center font-mono font-semibold text-sky-300">${r.Ult2}</td>
+        <td class="py-2 px-3 text-right font-mono text-white">${r.Suma}</td>
+        <td class="py-2 px-3 text-center text-xs"><span class="px-2 py-0.5 rounded bg-slatebg text-blue-100">${r.Paridad}</span></td>
+        <td class="py-2 px-3 text-center text-xs"><span class="px-2 py-0.5 rounded bg-slatebg text-blue-100">${r.Rango}</span></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 // Consultor interactivo de un número de 4 cifras
