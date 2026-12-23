@@ -5,14 +5,58 @@ let sortAsc = false;
 const charts = {};
 
 const COLORS = {
-  sol: { main: '#f59e0b', soft: 'rgba(245, 158, 11, 0.72)', border: '#fbbf24' },
-  luna: { main: '#6366f1', soft: 'rgba(99, 102, 241, 0.75)', border: '#818cf8' },
-  pos: ['#f59e0b', '#38bdf8', '#a78bfa', '#34d399'],
+  sol: { main: '#ffee00', soft: 'rgba(255, 238, 0, 0.78)', border: '#f5c400' },
+  luna: { main: '#5d80d5', soft: 'rgba(93, 128, 213, 0.80)', border: '#93c5fd' },
+  pos: ['#ffee00', '#38bdf8', '#5d80d5', '#34d399'],
 };
 
-Chart.defaults.color = '#94a3b8';
-Chart.defaults.borderColor = 'rgba(51, 65, 85, 0.45)';
-Chart.defaults.font.family = 'ui-sans-serif, system-ui, -apple-system, sans-serif';
+Chart.defaults.color = '#bfdbfe';
+Chart.defaults.borderColor = 'rgba(93, 128, 213, 0.25)';
+Chart.defaults.font.family = 'Raleway, ui-sans-serif, system-ui, sans-serif';
+
+function initAstroStars() {
+  const canvas = document.getElementById('astroStars');
+  if (!canvas || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  let w = 0;
+  let h = 0;
+  let stars = [];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(75, Math.max(30, Math.floor((w * h) / 22000)));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 0.7 + Math.random() * 1.6,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.008 + Math.random() * 0.018,
+      gold: Math.random() < 0.35,
+    }));
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      s.phase += s.speed;
+      const alpha = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = s.gold ? `rgba(255, 238, 0, ${alpha})` : `rgba(191, 219, 254, ${alpha})`;
+      ctx.fill();
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  window.requestAnimationFrame(frame);
+}
 
 const DIAS_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 const MESES_ES = [
@@ -45,31 +89,28 @@ function renderPredicciones() {
       key: 'sol',
       icon: '☀️',
       scope: 'sol',
-      border: 'border-amber-500/40',
-      glow: 'from-amber-500/10 to-slate-950/90',
-      accent: 'text-amber-400',
-      pill: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-      btn: 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/30',
+      border: 'border-astroyellow/50',
+      accent: 'text-astroyellow',
+      pill: 'bg-astroyellow/20 text-astroyellow border-astroyellow/40',
+      btn: 'bg-astroyellow hover:bg-yellow-300 text-astroblue font-black border-astroyellow',
     },
     {
       key: 'luna',
       icon: '🌙',
       scope: 'luna',
-      border: 'border-indigo-500/40',
-      glow: 'from-indigo-500/10 to-slate-950/90',
-      accent: 'text-indigo-400',
-      pill: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-      btn: 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border-indigo-500/30',
+      border: 'border-astrosky/60',
+      accent: 'text-blue-300',
+      pill: 'bg-astrosky/25 text-blue-200 border-astrosky/40',
+      btn: 'bg-astrosky/25 hover:bg-astrosky/40 text-white font-bold border-astrosky/50',
     },
     {
       key: 'ambos',
       icon: '⚖️',
       scope: 'ambas',
-      border: 'border-teal-500/40',
-      glow: 'from-teal-500/10 to-slate-950/90',
-      accent: 'text-teal-400',
-      pill: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
-      btn: 'bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border-teal-500/30',
+      border: 'border-astroyellow/35',
+      accent: 'text-yellow-200',
+      pill: 'bg-blue-500/20 text-yellow-200 border-astroyellow/30',
+      btn: 'bg-blue-900/70 hover:bg-blue-800/80 text-astroyellow font-bold border-astroyellow/40',
     },
   ];
 
@@ -77,24 +118,24 @@ function renderPredicciones() {
     const p = DATA.predicciones[cfg.key];
     if (!p) return '';
     const digitsHtml = p.posiciones.map((pos) => `
-      <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 text-center">
-        <span class="block text-[10px] uppercase text-slate-400">${pos.posicion}</span>
+      <div class="rounded-lg bg-slatebg/90 border border-astrosky/30 p-2 text-center">
+        <span class="block text-[10px] uppercase text-blue-300/75">${pos.posicion}</span>
         <span class="block font-mono text-lg font-black text-white">${pos.digito}</span>
-        <span class="block text-[10px] ${cfg.accent} font-semibold">${pos.probabilidad_pct.toFixed(1)}%</span>
-        <span class="block text-[10px] text-slate-500">F:${pos.frecuencia} · A:${pos.atraso}</span>
+        <span class="block text-[10px] ${cfg.accent} font-bold">${pos.probabilidad_pct.toFixed(1)}%</span>
+        <span class="block text-[10px] text-blue-300/60">F:${pos.frecuencia} · A:${pos.atraso}</span>
       </div>
     `).join('');
 
     return `
-      <div class="rounded-2xl border ${cfg.border} bg-gradient-to-b ${cfg.glow} p-5 flex flex-col justify-between gap-4">
+      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col justify-between gap-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-bold text-sm ${cfg.accent}">${cfg.icon} ${p.nombre}</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
+          <span class="font-black text-sm ${cfg.accent}">${cfg.icon} ${p.nombre}</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
         </div>
 
         <div class="text-center py-2">
-          <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Número sugerido</p>
-          <p class="font-mono text-4xl font-black tracking-[0.22em] text-white">${p.numero}</p>
+          <p class="text-[11px] uppercase tracking-wider text-blue-200/70 mb-1">Número sugerido</p>
+          <p class="font-mono text-4xl font-black tracking-[0.22em] text-white astro-num-glow">${p.numero}</p>
         </div>
 
         <div class="grid grid-cols-4 gap-2">
@@ -104,7 +145,7 @@ function renderPredicciones() {
         <button
           type="button"
           onclick="quickAnalyze('${p.numero}', '${cfg.scope}')"
-          class="w-full rounded-lg border ${cfg.btn} py-1.5 text-xs font-semibold transition-colors"
+          class="w-full rounded-lg border ${cfg.btn} py-2 text-xs transition-all duration-300 hover:scale-[1.02]"
         >
           Ver análisis completo de ${p.numero} →
         </button>
@@ -114,6 +155,7 @@ function renderPredicciones() {
 }
 
 async function init() {
+  initAstroStars();
   try {
     const res = await fetch('data/astro_stats.json');
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar data/astro_stats.json`);
@@ -196,34 +238,34 @@ function renderKPIs() {
   }
 
   const k = DATA[currentMode].kpis;
-  const accent = currentMode === 'sol' ? 'text-amber-400' : 'text-indigo-400';
+  const accent = currentMode === 'sol' ? 'text-astroyellow' : 'text-blue-300';
   grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4';
   grid.innerHTML = `
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-      <p class="text-xs text-slate-400">Rango de fechas</p>
-      <p class="text-xs font-semibold text-white mt-1.5">${formatFechaLarga(k.fecha_inicio)}</p>
-      <p class="text-xs text-slate-400 mt-1">hasta <span class="text-slate-200 font-medium block">${formatFechaLarga(k.fecha_fin)}</span></p>
+    <div class="astro-card rounded-2xl p-4">
+      <p class="text-xs text-blue-200/75">Rango de fechas</p>
+      <p class="text-xs font-bold text-white mt-1.5">${formatFechaLarga(k.fecha_inicio)}</p>
+      <p class="text-xs text-blue-200/75 mt-1">hasta <span class="text-astroyellow font-semibold block">${formatFechaLarga(k.fecha_fin)}</span></p>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-      <p class="text-xs text-slate-400">Total analizado</p>
-      <p class="text-2xl font-bold ${accent} mt-1">${k.total_sorteos}</p>
-      <p class="text-xs text-slate-400">sorteos reales</p>
+    <div class="astro-card rounded-2xl p-4">
+      <p class="text-xs text-blue-200/75">Total analizado</p>
+      <p class="text-2xl font-black ${accent} mt-1">${k.total_sorteos}</p>
+      <p class="text-xs text-blue-200/75">sorteos reales</p>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-      <p class="text-xs text-slate-400">Promedio de Suma</p>
-      <p class="text-2xl font-bold text-white mt-1">${k.suma_promedio}</p>
-      <p class="text-xs text-slate-400">vs. teórico <span class="text-slate-200">18.0</span></p>
+    <div class="astro-card rounded-2xl p-4">
+      <p class="text-xs text-blue-200/75">Promedio de Suma</p>
+      <p class="text-2xl font-black text-white mt-1">${k.suma_promedio}</p>
+      <p class="text-xs text-blue-200/75">vs. teórico <span class="text-white font-semibold">18.0</span></p>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-      <p class="text-xs text-slate-400">Último ganador</p>
-      <p class="text-2xl font-mono font-black ${accent} tracking-widest mt-1">${k.ultimo_sorteo.numero}</p>
-      <p class="text-xs text-slate-400">Sorteo #${k.ultimo_sorteo.sorteo}</p>
-      <p class="text-[11px] text-slate-400 mt-0.5">${formatFechaLarga(k.ultimo_sorteo.fecha)}</p>
+    <div class="astro-card rounded-2xl p-4">
+      <p class="text-xs text-blue-200/75">Último ganador</p>
+      <p class="text-2xl font-mono font-black ${accent} astro-num-glow tracking-widest mt-1">${k.ultimo_sorteo.numero}</p>
+      <p class="text-xs text-blue-200/75">Sorteo #${k.ultimo_sorteo.sorteo}</p>
+      <p class="text-[11px] text-blue-200/70 mt-0.5">${formatFechaLarga(k.ultimo_sorteo.fecha)}</p>
     </div>
-    <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-      <p class="text-xs text-slate-400">Chi-cuadrado (C1–C4)</p>
-      <p class="text-sm font-semibold ${k.chi2_normales === 4 ? 'text-emerald-400' : 'text-amber-400'} mt-1.5">${k.chi2_resumen}</p>
-      <p class="text-xs text-slate-400 mt-1">Nivel α = 0.05</p>
+    <div class="astro-card rounded-2xl p-4">
+      <p class="text-xs text-blue-200/75">Chi-cuadrado (C1–C4)</p>
+      <p class="text-sm font-bold ${k.chi2_normales === 4 ? 'text-emerald-400' : 'text-astroyellow'} mt-1.5">${k.chi2_resumen}</p>
+      <p class="text-xs text-blue-200/75 mt-1">Nivel α = 0.05</p>
     </div>
   `;
 }

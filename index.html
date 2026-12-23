@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Súper Astro — Dashboard Estadístico (2026)</title>
   <link rel="icon" type="image/png" href="assets/superastro-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
@@ -13,50 +16,125 @@
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Raleway', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
           colors: {
-            slatebg: '#0b1120',
-            cardbg: '#111827',
-            cardborder: '#1f2937',
+            astroblue: '#02226F',
+            astronav: '#051e5c',
+            astrosky: '#5d80d5',
+            astroyellow: '#ffee00',
+            slatebg: '#030f30',
+            cardbg: '#071a4a',
+            cardborder: '#17347a',
           }
         }
       }
     }
   </script>
   <style>
-    body { background-color: #0b1120; color: #f1f5f9; }
-    .tab-active-sol { background: linear-gradient(135deg, #d97706, #f59e0b); color: #0b1120; font-weight: 700; }
-    .tab-active-luna { background: linear-gradient(135deg, #4f46e5, #6366f1); color: #ffffff; font-weight: 700; }
-    .tab-active-comp { background: linear-gradient(135deg, #0d9488, #14b8a6); color: #0b1120; font-weight: 700; }
-    .sortable:hover { cursor: pointer; color: #38bdf8; }
+    body {
+      font-family: 'Raleway', ui-sans-serif, system-ui, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #0a2a7a 0%, #051e5c 38%, #020e2b 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+    #astroStars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+    .tab-active-sol {
+      background: linear-gradient(135deg, #ffee00, #f5c400);
+      color: #02226F;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(255, 238, 0, 0.35);
+    }
+    .tab-active-luna {
+      background: linear-gradient(135deg, #5d80d5, #3b5ec9);
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(93, 128, 213, 0.45);
+    }
+    .tab-active-comp {
+      background: linear-gradient(135deg, #ffee00, #5d80d5);
+      color: #02226F;
+      font-weight: 900;
+      box-shadow: 0 0 18px rgba(255, 238, 0, 0.25);
+    }
+    .astro-card {
+      background: linear-gradient(160deg, rgba(8, 33, 96, 0.86), rgba(3, 15, 48, 0.92));
+      border: 1px solid rgba(93, 128, 213, 0.32);
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border-color 0.3s ease-in-out;
+    }
+    .astro-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 238, 0, 0.55);
+      box-shadow: 0 12px 30px -8px rgba(2, 34, 111, 0.75), 0 0 18px rgba(255, 238, 0, 0.12);
+    }
+    .astro-icon-float {
+      animation: astroFloat 3.6s ease-in-out infinite;
+    }
+    .astro-fade-up {
+      animation: astroFadeUp 0.55s ease-out both;
+    }
+    .astro-num-glow {
+      text-shadow: 0 0 18px rgba(255, 238, 0, 0.45);
+    }
+    @keyframes astroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes astroFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sortable:hover { cursor: pointer; color: #ffee00; }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-track { background: #030f30; }
+    ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5d80d5; }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+<body class="min-h-screen antialiased selection:bg-astroyellow/30 selection:text-astroyellow">
+  <canvas id="astroStars" aria-hidden="true"></canvas>
+
   <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-slate-800 bg-slatebg/90 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b-2 border-astroyellow/80 bg-astronav/95 backdrop-blur-md shadow-lg shadow-blue-950/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
         <div class="flex items-center gap-3">
-          <img src="assets/superastro-icon.png" alt="Logo oficial Súper Astro" class="h-10 w-10 rounded-lg object-contain shrink-0" />
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Súper Astro — Análisis Estadístico</h1>
+          <img src="assets/superastro-icon.png" alt="Logo oficial Súper Astro" class="h-11 w-11 rounded-xl object-contain shrink-0 astro-icon-float drop-shadow-[0_0_10px_rgba(255,238,0,0.4)]" />
+          <h1 class="text-xl sm:text-2xl font-black tracking-tight text-white">
+            Súper <span class="text-astroyellow">Astro</span> — Análisis Estadístico
+          </h1>
         </div>
-        <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
+        <p id="headerSubtitle" class="text-xs sm:text-sm text-blue-200/80 mt-1">
           Todos los sorteos reales desde enero de 2026 · Actualización automática diaria · Solo 4 cifras (0000–9999)
         </p>
       </div>
 
       <!-- Selector global de lotería -->
-      <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800 self-start md:self-auto" role="tablist">
-        <button id="btnTabSol" onclick="setMode('sol')" class="px-4 py-2 rounded-lg text-sm transition-all text-slate-300 hover:text-white">
+      <div class="inline-flex rounded-xl bg-slatebg/90 p-1 border border-astrosky/40 self-start md:self-auto shadow-inner" role="tablist">
+        <button id="btnTabSol" onclick="setMode('sol')" class="px-4 py-2 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
           ☀️ Astro Sol
         </button>
-        <button id="btnTabLuna" onclick="setMode('luna')" class="px-4 py-2 rounded-lg text-sm transition-all text-slate-300 hover:text-white">
+        <button id="btnTabLuna" onclick="setMode('luna')" class="px-4 py-2 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
           🌙 Astro Luna
         </button>
-        <button id="btnTabComp" onclick="setMode('comparativa')" class="px-4 py-2 rounded-lg text-sm transition-all text-slate-300 hover:text-white">
+        <button id="btnTabComp" onclick="setMode('comparativa')" class="px-4 py-2 rounded-lg text-sm transition-all duration-300 text-blue-100 hover:text-astroyellow">
           ⚖️ Comparativa
         </button>
       </div>
@@ -69,63 +147,63 @@
     <div id="statusBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-rose-200 text-sm"></div>
 
     <!-- 0. Número con mayor probabilidad estadística para el siguiente sorteo -->
-    <section id="secPredicciones" class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 to-slate-950/90 p-6 shadow-xl">
+    <section id="secPredicciones" class="astro-fade-up rounded-2xl border border-astroyellow/40 bg-gradient-to-br from-astronav/90 via-cardbg/90 to-slatebg/95 p-6 shadow-2xl shadow-blue-950/60">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
-          <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-            <span>🎯</span> Número Probabilísticamente Más Favorable (Siguiente Sorteo)
+          <h2 class="text-lg font-black text-white flex items-center gap-2">
+            <span>🎯</span> Número Probabilísticamente Más Favorable <span class="text-astroyellow">(Siguiente Sorteo)</span>
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+          <p class="text-xs sm:text-sm text-blue-200/80 mt-0.5">
             Combinación de 4 cifras con mayor puntaje compuesto por posición (60% frecuencia empírica suavizada + 40% probabilidad por atraso) en cada caso de estudio.
           </p>
         </div>
       </div>
       <div id="prediccionesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      <p class="mt-4 text-xs text-slate-500 italic">
+      <p class="mt-4 text-xs text-blue-300/60 italic">
         Nota: Cada sorteo real de Súper Astro es independiente y equiprobable (1/10.000). Este indicador resume únicamente la tendencia estadística histórica desde enero de 2026.
       </p>
     </section>
 
     <!-- 1. Resumen General (KPIs) -->
-    <section id="secResumen">
+    <section id="secResumen" class="astro-fade-up">
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+        <h2 class="text-lg font-black text-white flex items-center gap-2">
           <span>📊</span> Resumen General
         </h2>
-        <span id="metaGenerated" class="text-xs text-slate-400"></span>
+        <span id="metaGenerated" class="text-xs text-blue-200/75"></span>
       </div>
       <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
     </section>
 
     <!-- 2. Consultor Interactivo: Analizar un número -->
-    <section id="secConsultor" class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 shadow-xl">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-5">
+    <section id="secConsultor" class="astro-fade-up rounded-2xl border border-astrosky/35 bg-cardbg/80 p-6 shadow-xl shadow-blue-950/50">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-astrosky/25 pb-5">
         <div>
-          <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+          <h2 class="text-lg font-black text-white flex items-center gap-2">
             <span>🔎</span> Analizar un número (0000 – 9999)
           </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          <p class="text-xs sm:text-sm text-blue-200/80 mt-1">
             Consulta el historial exacto, terminación, comportamiento por posición (C1–C4) y perfil estadístico de cualquier número de 4 cifras.
           </p>
         </div>
 
         <form id="consultorForm" onsubmit="handleConsult(event)" class="flex flex-wrap items-center gap-3">
           <div>
-            <label for="inputNumero" class="block text-xs text-slate-400 mb-1">Número (4 cifras)</label>
+            <label for="inputNumero" class="block text-xs text-blue-200/80 mb-1">Número (4 cifras)</label>
             <input
               id="inputNumero"
               type="text"
               maxlength="4"
               placeholder="Ej: 0318"
-              class="w-32 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-center font-mono text-lg font-bold tracking-widest text-white focus:border-amber-400 focus:outline-none"
+              class="w-32 rounded-lg border border-astrosky/50 bg-slatebg px-3 py-2 text-center font-mono text-lg font-bold tracking-widest text-astroyellow focus:border-astroyellow focus:outline-none"
               required
             />
           </div>
           <div>
-            <label for="selectScope" class="block text-xs text-slate-400 mb-1">Consultar en</label>
+            <label for="selectScope" class="block text-xs text-blue-200/80 mb-1">Consultar en</label>
             <select
               id="selectScope"
-              class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+              class="rounded-lg border border-astrosky/50 bg-slatebg px-3 py-2.5 text-sm text-white focus:border-astroyellow focus:outline-none"
             >
               <option value="ambas">Ambas (Sol y Luna)</option>
               <option value="sol">Solo Astro Sol</option>
@@ -135,7 +213,7 @@
           <div class="pt-5">
             <button
               type="submit"
-              class="rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-5 py-2.5 text-sm transition-colors shadow"
+              class="rounded-lg bg-astroyellow hover:bg-yellow-300 text-astroblue font-black px-5 py-2.5 text-sm transition-all duration-300 hover:scale-105 shadow-lg shadow-yellow-400/20"
             >
               Analizar
             </button>
