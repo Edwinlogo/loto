@@ -1,11 +1,10 @@
 {
   "metadata": {
-    "generado_en": "2026-12-23 18:26:43 UTC",
+    "generado_en": "2026-12-23 18:56:49 UTC",
     "fuente": "https://superastro.com.co/historico.php",
     "fecha_inicio_estudio": "2026-01-01",
     "muestra_sol": 287,
-    "muestra_luna": 356,
-    "nota_metodologica": "Cada sorteo de Súper Astro es un evento independiente y equiprobable (probabilidad exacta de 1/10.000 para las 4 cifras). Las estadísticas y el puntaje probabilístico reflejan únicamente el comportamiento histórico desde enero de 2026."
+    "muestra_luna": 356
   },
   "predicciones": {
     "sol": {
@@ -40,6 +39,113 @@
           "probabilidad_pct": 13.46,
           "frecuencia": 27,
           "atraso": 35
+        }
+      ],
+      "opciones": [
+        {
+          "ranking": 1,
+          "numero": "6121",
+          "puntaje": 2.53,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 11.95,
+              "frecuencia": 41,
+              "atraso": 5
+            },
+            {
+              "posicion": "C2",
+              "digito": 1,
+              "probabilidad_pct": 12.27,
+              "frecuencia": 27,
+              "atraso": 36
+            },
+            {
+              "posicion": "C3",
+              "digito": 2,
+              "probabilidad_pct": 12.79,
+              "frecuencia": 26,
+              "atraso": 21
+            },
+            {
+              "posicion": "C4",
+              "digito": 1,
+              "probabilidad_pct": 13.46,
+              "frecuencia": 27,
+              "atraso": 35
+            }
+          ]
+        },
+        {
+          "ranking": 2,
+          "numero": "6821",
+          "puntaje": 2.48,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 11.95,
+              "frecuencia": 41,
+              "atraso": 5
+            },
+            {
+              "posicion": "C2",
+              "digito": 8,
+              "probabilidad_pct": 12.07,
+              "frecuencia": 28,
+              "atraso": 23
+            },
+            {
+              "posicion": "C3",
+              "digito": 2,
+              "probabilidad_pct": 12.79,
+              "frecuencia": 26,
+              "atraso": 21
+            },
+            {
+              "posicion": "C4",
+              "digito": 1,
+              "probabilidad_pct": 13.46,
+              "frecuencia": 27,
+              "atraso": 35
+            }
+          ]
+        },
+        {
+          "ranking": 3,
+          "numero": "6021",
+          "puntaje": 2.47,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 11.95,
+              "frecuencia": 41,
+              "atraso": 5
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 12.02,
+              "frecuencia": 26,
+              "atraso": 33
+            },
+            {
+              "posicion": "C3",
+              "digito": 2,
+              "probabilidad_pct": 12.79,
+              "frecuencia": 26,
+              "atraso": 21
+            },
+            {
+              "posicion": "C4",
+              "digito": 1,
+              "probabilidad_pct": 13.46,
+              "frecuencia": 27,
+              "atraso": 35
+            }
+          ]
         }
       ]
     },
@@ -76,10 +182,117 @@
           "frecuencia": 32,
           "atraso": 19
         }
+      ],
+      "opciones": [
+        {
+          "ranking": 1,
+          "numero": "3058",
+          "puntaje": 2.86,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 3,
+              "probabilidad_pct": 12.28,
+              "frecuencia": 34,
+              "atraso": 16
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 14.54,
+              "frecuencia": 51,
+              "atraso": 17
+            },
+            {
+              "posicion": "C3",
+              "digito": 5,
+              "probabilidad_pct": 12.61,
+              "frecuencia": 28,
+              "atraso": 19
+            },
+            {
+              "posicion": "C4",
+              "digito": 8,
+              "probabilidad_pct": 12.71,
+              "frecuencia": 32,
+              "atraso": 19
+            }
+          ]
+        },
+        {
+          "ranking": 2,
+          "numero": "3038",
+          "puntaje": 2.84,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 3,
+              "probabilidad_pct": 12.28,
+              "frecuencia": 34,
+              "atraso": 16
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 14.54,
+              "frecuencia": 51,
+              "atraso": 17
+            },
+            {
+              "posicion": "C3",
+              "digito": 3,
+              "probabilidad_pct": 12.54,
+              "frecuencia": 47,
+              "atraso": 6
+            },
+            {
+              "posicion": "C4",
+              "digito": 8,
+              "probabilidad_pct": 12.71,
+              "frecuencia": 32,
+              "atraso": 19
+            }
+          ]
+        },
+        {
+          "ranking": 3,
+          "numero": "6058",
+          "puntaje": 2.82,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 12.11,
+              "frecuencia": 40,
+              "atraso": 10
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 14.54,
+              "frecuencia": 51,
+              "atraso": 17
+            },
+            {
+              "posicion": "C3",
+              "digito": 5,
+              "probabilidad_pct": 12.61,
+              "frecuencia": 28,
+              "atraso": 19
+            },
+            {
+              "posicion": "C4",
+              "digito": 8,
+              "probabilidad_pct": 12.71,
+              "frecuencia": 32,
+              "atraso": 19
+            }
+          ]
+        }
       ]
     },
     "ambos": {
-      "nombre": "Ambos (Sol + Luna)",
+      "nombre": "Ambos",
       "total_sorteos": 643,
       "numero": "6052",
       "posiciones": [
@@ -111,8 +324,1401 @@
           "frecuencia": 76,
           "atraso": 9
         }
+      ],
+      "opciones": [
+        {
+          "ranking": 1,
+          "numero": "6052",
+          "puntaje": 2.85,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 13.15,
+              "frecuencia": 81,
+              "atraso": 12
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 13.82,
+              "frecuencia": 77,
+              "atraso": 30
+            },
+            {
+              "posicion": "C3",
+              "digito": 5,
+              "probabilidad_pct": 12.63,
+              "frecuencia": 61,
+              "atraso": 19
+            },
+            {
+              "posicion": "C4",
+              "digito": 2,
+              "probabilidad_pct": 12.4,
+              "frecuencia": 76,
+              "atraso": 9
+            }
+          ]
+        },
+        {
+          "ranking": 2,
+          "numero": "6652",
+          "puntaje": 2.77,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 13.15,
+              "frecuencia": 81,
+              "atraso": 12
+            },
+            {
+              "posicion": "C2",
+              "digito": 6,
+              "probabilidad_pct": 13.47,
+              "frecuencia": 77,
+              "atraso": 22
+            },
+            {
+              "posicion": "C3",
+              "digito": 5,
+              "probabilidad_pct": 12.63,
+              "frecuencia": 61,
+              "atraso": 19
+            },
+            {
+              "posicion": "C4",
+              "digito": 2,
+              "probabilidad_pct": 12.4,
+              "frecuencia": 76,
+              "atraso": 9
+            }
+          ]
+        },
+        {
+          "ranking": 3,
+          "numero": "6056",
+          "puntaje": 2.77,
+          "posiciones": [
+            {
+              "posicion": "C1",
+              "digito": 6,
+              "probabilidad_pct": 13.15,
+              "frecuencia": 81,
+              "atraso": 12
+            },
+            {
+              "posicion": "C2",
+              "digito": 0,
+              "probabilidad_pct": 13.82,
+              "frecuencia": 77,
+              "atraso": 30
+            },
+            {
+              "posicion": "C3",
+              "digito": 5,
+              "probabilidad_pct": 12.63,
+              "frecuencia": 61,
+              "atraso": 19
+            },
+            {
+              "posicion": "C4",
+              "digito": 6,
+              "probabilidad_pct": 12.06,
+              "frecuencia": 51,
+              "atraso": 20
+            }
+          ]
+        }
       ]
     }
+  },
+  "temporadas": {
+    "sol": [
+      {
+        "id": "30d",
+        "nombre": "Últimos 30 días",
+        "total_sorteos": 25,
+        "numeros_top": [
+          {
+            "numero": "0318",
+            "veces": 1
+          },
+          {
+            "numero": "1203",
+            "veces": 1
+          },
+          {
+            "numero": "1465",
+            "veces": 1
+          },
+          {
+            "numero": "1625",
+            "veces": 1
+          },
+          {
+            "numero": "3377",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "03",
+            "veces": 2
+          },
+          {
+            "terminacion": "99",
+            "veces": 2
+          },
+          {
+            "terminacion": "05",
+            "veces": 1
+          },
+          {
+            "terminacion": "12",
+            "veces": 1
+          },
+          {
+            "terminacion": "14",
+            "veces": 1
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 5,
+            "frecuencia": 5
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 7
+          },
+          {
+            "posicion": "C3",
+            "digito": 0,
+            "frecuencia": 3
+          },
+          {
+            "posicion": "C4",
+            "digito": 5,
+            "frecuencia": 5
+          }
+        ]
+      },
+      {
+        "id": "90d",
+        "nombre": "Últimos 90 días",
+        "total_sorteos": 74,
+        "numeros_top": [
+          {
+            "numero": "0318",
+            "veces": 1
+          },
+          {
+            "numero": "0326",
+            "veces": 1
+          },
+          {
+            "numero": "0616",
+            "veces": 1
+          },
+          {
+            "numero": "0748",
+            "veces": 1
+          },
+          {
+            "numero": "0780",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "12",
+            "veces": 3
+          },
+          {
+            "terminacion": "32",
+            "veces": 3
+          },
+          {
+            "terminacion": "48",
+            "veces": 3
+          },
+          {
+            "terminacion": "78",
+            "veces": 3
+          },
+          {
+            "terminacion": "88",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 16
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 16
+          },
+          {
+            "posicion": "C3",
+            "digito": 1,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C4",
+            "digito": 8,
+            "frecuencia": 12
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "nombre": "T1 2026 (Ene–Mar)",
+        "total_sorteos": 74,
+        "numeros_top": [
+          {
+            "numero": "0092",
+            "veces": 1
+          },
+          {
+            "numero": "0300",
+            "veces": 1
+          },
+          {
+            "numero": "0458",
+            "veces": 1
+          },
+          {
+            "numero": "0637",
+            "veces": 1
+          },
+          {
+            "numero": "0760",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "00",
+            "veces": 3
+          },
+          {
+            "terminacion": "02",
+            "veces": 3
+          },
+          {
+            "terminacion": "71",
+            "veces": 3
+          },
+          {
+            "terminacion": "89",
+            "veces": 3
+          },
+          {
+            "terminacion": "92",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 4,
+            "frecuencia": 11
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 10
+          },
+          {
+            "posicion": "C3",
+            "digito": 0,
+            "frecuencia": 10
+          },
+          {
+            "posicion": "C4",
+            "digito": 2,
+            "frecuencia": 10
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "nombre": "T2 2026 (Abr–Jun)",
+        "total_sorteos": 71,
+        "numeros_top": [
+          {
+            "numero": "0208",
+            "veces": 1
+          },
+          {
+            "numero": "0254",
+            "veces": 1
+          },
+          {
+            "numero": "0437",
+            "veces": 1
+          },
+          {
+            "numero": "0583",
+            "veces": 1
+          },
+          {
+            "numero": "0594",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "25",
+            "veces": 3
+          },
+          {
+            "terminacion": "63",
+            "veces": 3
+          },
+          {
+            "terminacion": "91",
+            "veces": 3
+          },
+          {
+            "terminacion": "02",
+            "veces": 2
+          },
+          {
+            "terminacion": "07",
+            "veces": 2
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 4,
+            "frecuencia": 14
+          },
+          {
+            "posicion": "C2",
+            "digito": 4,
+            "frecuencia": 10
+          },
+          {
+            "posicion": "C3",
+            "digito": 5,
+            "frecuencia": 11
+          },
+          {
+            "posicion": "C4",
+            "digito": 1,
+            "frecuencia": 9
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "nombre": "T3 2026 (Jul–Sep)",
+        "total_sorteos": 75,
+        "numeros_top": [
+          {
+            "numero": "7157",
+            "veces": 2
+          },
+          {
+            "numero": "0038",
+            "veces": 1
+          },
+          {
+            "numero": "0779",
+            "veces": 1
+          },
+          {
+            "numero": "0840",
+            "veces": 1
+          },
+          {
+            "numero": "0849",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "40",
+            "veces": 3
+          },
+          {
+            "terminacion": "48",
+            "veces": 3
+          },
+          {
+            "terminacion": "57",
+            "veces": 3
+          },
+          {
+            "terminacion": "96",
+            "veces": 3
+          },
+          {
+            "terminacion": "10",
+            "veces": 2
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C2",
+            "digito": 8,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C3",
+            "digito": 4,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C4",
+            "digito": 8,
+            "frecuencia": 12
+          }
+        ]
+      },
+      {
+        "id": "T4",
+        "nombre": "T4 2026 (Oct–Dic)",
+        "total_sorteos": 67,
+        "numeros_top": [
+          {
+            "numero": "0318",
+            "veces": 1
+          },
+          {
+            "numero": "0326",
+            "veces": 1
+          },
+          {
+            "numero": "0616",
+            "veces": 1
+          },
+          {
+            "numero": "0748",
+            "veces": 1
+          },
+          {
+            "numero": "0780",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "12",
+            "veces": 3
+          },
+          {
+            "terminacion": "32",
+            "veces": 3
+          },
+          {
+            "terminacion": "88",
+            "veces": 3
+          },
+          {
+            "terminacion": "03",
+            "veces": 2
+          },
+          {
+            "terminacion": "17",
+            "veces": 2
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 14
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 15
+          },
+          {
+            "posicion": "C3",
+            "digito": 1,
+            "frecuencia": 10
+          },
+          {
+            "posicion": "C4",
+            "digito": 3,
+            "frecuencia": 10
+          }
+        ]
+      }
+    ],
+    "luna": [
+      {
+        "id": "30d",
+        "nombre": "Últimos 30 días",
+        "total_sorteos": 31,
+        "numeros_top": [
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0274",
+            "veces": 1
+          },
+          {
+            "numero": "0391",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "45",
+            "veces": 3
+          },
+          {
+            "terminacion": "24",
+            "veces": 2
+          },
+          {
+            "terminacion": "31",
+            "veces": 2
+          },
+          {
+            "terminacion": "74",
+            "veces": 2
+          },
+          {
+            "terminacion": "02",
+            "veces": 1
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 0,
+            "frecuencia": 8
+          },
+          {
+            "posicion": "C2",
+            "digito": 8,
+            "frecuencia": 5
+          },
+          {
+            "posicion": "C3",
+            "digito": 4,
+            "frecuencia": 5
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 7
+          }
+        ]
+      },
+      {
+        "id": "90d",
+        "nombre": "Últimos 90 días",
+        "total_sorteos": 91,
+        "numeros_top": [
+          {
+            "numero": "0274",
+            "veces": 2
+          },
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0391",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "45",
+            "veces": 5
+          },
+          {
+            "terminacion": "74",
+            "veces": 5
+          },
+          {
+            "terminacion": "79",
+            "veces": 5
+          },
+          {
+            "terminacion": "06",
+            "veces": 3
+          },
+          {
+            "terminacion": "22",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 0,
+            "frecuencia": 15
+          },
+          {
+            "posicion": "C2",
+            "digito": 6,
+            "frecuencia": 14
+          },
+          {
+            "posicion": "C3",
+            "digito": 2,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 20
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "nombre": "T1 2026 (Ene–Mar)",
+        "total_sorteos": 90,
+        "numeros_top": [
+          {
+            "numero": "0082",
+            "veces": 1
+          },
+          {
+            "numero": "0088",
+            "veces": 1
+          },
+          {
+            "numero": "0235",
+            "veces": 1
+          },
+          {
+            "numero": "0253",
+            "veces": 1
+          },
+          {
+            "numero": "0496",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "97",
+            "veces": 5
+          },
+          {
+            "terminacion": "12",
+            "veces": 4
+          },
+          {
+            "terminacion": "17",
+            "veces": 4
+          },
+          {
+            "terminacion": "72",
+            "veces": 4
+          },
+          {
+            "terminacion": "35",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 0,
+            "frecuencia": 13
+          },
+          {
+            "posicion": "C2",
+            "digito": 0,
+            "frecuencia": 18
+          },
+          {
+            "posicion": "C3",
+            "digito": 1,
+            "frecuencia": 15
+          },
+          {
+            "posicion": "C4",
+            "digito": 2,
+            "frecuencia": 15
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "nombre": "T2 2026 (Abr–Jun)",
+        "total_sorteos": 91,
+        "numeros_top": [
+          {
+            "numero": "0005",
+            "veces": 1
+          },
+          {
+            "numero": "0035",
+            "veces": 1
+          },
+          {
+            "numero": "0184",
+            "veces": 1
+          },
+          {
+            "numero": "0533",
+            "veces": 1
+          },
+          {
+            "numero": "0569",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "00",
+            "veces": 3
+          },
+          {
+            "terminacion": "05",
+            "veces": 3
+          },
+          {
+            "terminacion": "30",
+            "veces": 3
+          },
+          {
+            "terminacion": "32",
+            "veces": 3
+          },
+          {
+            "terminacion": "36",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 1,
+            "frecuencia": 15
+          },
+          {
+            "posicion": "C2",
+            "digito": 1,
+            "frecuencia": 12
+          },
+          {
+            "posicion": "C3",
+            "digito": 3,
+            "frecuencia": 18
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 11
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "nombre": "T3 2026 (Jul–Sep)",
+        "total_sorteos": 92,
+        "numeros_top": [
+          {
+            "numero": "7032",
+            "veces": 2
+          },
+          {
+            "numero": "0157",
+            "veces": 1
+          },
+          {
+            "numero": "0274",
+            "veces": 1
+          },
+          {
+            "numero": "0596",
+            "veces": 1
+          },
+          {
+            "numero": "0638",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "80",
+            "veces": 4
+          },
+          {
+            "terminacion": "35",
+            "veces": 3
+          },
+          {
+            "terminacion": "38",
+            "veces": 3
+          },
+          {
+            "terminacion": "39",
+            "veces": 3
+          },
+          {
+            "terminacion": "49",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 5,
+            "frecuencia": 13
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 13
+          },
+          {
+            "posicion": "C3",
+            "digito": 8,
+            "frecuencia": 14
+          },
+          {
+            "posicion": "C4",
+            "digito": 0,
+            "frecuencia": 13
+          }
+        ]
+      },
+      {
+        "id": "T4",
+        "nombre": "T4 2026 (Oct–Dic)",
+        "total_sorteos": 83,
+        "numeros_top": [
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0274",
+            "veces": 1
+          },
+          {
+            "numero": "0391",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "45",
+            "veces": 5
+          },
+          {
+            "terminacion": "79",
+            "veces": 5
+          },
+          {
+            "terminacion": "74",
+            "veces": 4
+          },
+          {
+            "terminacion": "22",
+            "veces": 3
+          },
+          {
+            "terminacion": "24",
+            "veces": 3
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 0,
+            "frecuencia": 13
+          },
+          {
+            "posicion": "C2",
+            "digito": 6,
+            "frecuencia": 14
+          },
+          {
+            "posicion": "C3",
+            "digito": 2,
+            "frecuencia": 11
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 16
+          }
+        ]
+      }
+    ],
+    "ambos": [
+      {
+        "id": "30d",
+        "nombre": "Últimos 30 días",
+        "total_sorteos": 56,
+        "numeros_top": [
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0274",
+            "veces": 1
+          },
+          {
+            "numero": "0318",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "45",
+            "veces": 3
+          },
+          {
+            "terminacion": "03",
+            "veces": 2
+          },
+          {
+            "terminacion": "24",
+            "veces": 2
+          },
+          {
+            "terminacion": "25",
+            "veces": 2
+          },
+          {
+            "terminacion": "31",
+            "veces": 2
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 9,
+            "frecuencia": 10
+          },
+          {
+            "posicion": "C2",
+            "digito": 3,
+            "frecuencia": 11
+          },
+          {
+            "posicion": "C3",
+            "digito": 4,
+            "frecuencia": 8
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 10
+          }
+        ]
+      },
+      {
+        "id": "90d",
+        "nombre": "Últimos 90 días",
+        "total_sorteos": 165,
+        "numeros_top": [
+          {
+            "numero": "0274",
+            "veces": 2
+          },
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0318",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "79",
+            "veces": 6
+          },
+          {
+            "terminacion": "45",
+            "veces": 5
+          },
+          {
+            "terminacion": "74",
+            "veces": 5
+          },
+          {
+            "terminacion": "12",
+            "veces": 4
+          },
+          {
+            "terminacion": "32",
+            "veces": 4
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 25
+          },
+          {
+            "posicion": "C2",
+            "digito": 6,
+            "frecuencia": 23
+          },
+          {
+            "posicion": "C3",
+            "digito": 7,
+            "frecuencia": 21
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 25
+          }
+        ]
+      },
+      {
+        "id": "T1",
+        "nombre": "T1 2026 (Ene–Mar)",
+        "total_sorteos": 164,
+        "numeros_top": [
+          {
+            "numero": "0082",
+            "veces": 1
+          },
+          {
+            "numero": "0088",
+            "veces": 1
+          },
+          {
+            "numero": "0092",
+            "veces": 1
+          },
+          {
+            "numero": "0235",
+            "veces": 1
+          },
+          {
+            "numero": "0253",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "17",
+            "veces": 6
+          },
+          {
+            "terminacion": "71",
+            "veces": 6
+          },
+          {
+            "terminacion": "02",
+            "veces": 5
+          },
+          {
+            "terminacion": "12",
+            "veces": 5
+          },
+          {
+            "terminacion": "96",
+            "veces": 5
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 9,
+            "frecuencia": 22
+          },
+          {
+            "posicion": "C2",
+            "digito": 0,
+            "frecuencia": 26
+          },
+          {
+            "posicion": "C3",
+            "digito": 1,
+            "frecuencia": 22
+          },
+          {
+            "posicion": "C4",
+            "digito": 2,
+            "frecuencia": 25
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "nombre": "T2 2026 (Abr–Jun)",
+        "total_sorteos": 162,
+        "numeros_top": [
+          {
+            "numero": "9281",
+            "veces": 2
+          },
+          {
+            "numero": "0005",
+            "veces": 1
+          },
+          {
+            "numero": "0035",
+            "veces": 1
+          },
+          {
+            "numero": "0184",
+            "veces": 1
+          },
+          {
+            "numero": "0208",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "91",
+            "veces": 5
+          },
+          {
+            "terminacion": "13",
+            "veces": 4
+          },
+          {
+            "terminacion": "32",
+            "veces": 4
+          },
+          {
+            "terminacion": "54",
+            "veces": 4
+          },
+          {
+            "terminacion": "78",
+            "veces": 4
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 4,
+            "frecuencia": 26
+          },
+          {
+            "posicion": "C2",
+            "digito": 6,
+            "frecuencia": 21
+          },
+          {
+            "posicion": "C3",
+            "digito": 3,
+            "frecuencia": 24
+          },
+          {
+            "posicion": "C4",
+            "digito": 8,
+            "frecuencia": 20
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "nombre": "T3 2026 (Jul–Sep)",
+        "total_sorteos": 167,
+        "numeros_top": [
+          {
+            "numero": "0779",
+            "veces": 2
+          },
+          {
+            "numero": "2695",
+            "veces": 2
+          },
+          {
+            "numero": "6249",
+            "veces": 2
+          },
+          {
+            "numero": "7032",
+            "veces": 2
+          },
+          {
+            "numero": "7157",
+            "veces": 2
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "49",
+            "veces": 5
+          },
+          {
+            "terminacion": "87",
+            "veces": 5
+          },
+          {
+            "terminacion": "96",
+            "veces": 5
+          },
+          {
+            "terminacion": "38",
+            "veces": 4
+          },
+          {
+            "terminacion": "40",
+            "veces": 4
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 22
+          },
+          {
+            "posicion": "C2",
+            "digito": 8,
+            "frecuencia": 23
+          },
+          {
+            "posicion": "C3",
+            "digito": 2,
+            "frecuencia": 21
+          },
+          {
+            "posicion": "C4",
+            "digito": 0,
+            "frecuencia": 22
+          }
+        ]
+      },
+      {
+        "id": "T4",
+        "nombre": "T4 2026 (Oct–Dic)",
+        "total_sorteos": 150,
+        "numeros_top": [
+          {
+            "numero": "0045",
+            "veces": 1
+          },
+          {
+            "numero": "0053",
+            "veces": 1
+          },
+          {
+            "numero": "0264",
+            "veces": 1
+          },
+          {
+            "numero": "0274",
+            "veces": 1
+          },
+          {
+            "numero": "0318",
+            "veces": 1
+          }
+        ],
+        "terminaciones_top": [
+          {
+            "terminacion": "79",
+            "veces": 6
+          },
+          {
+            "terminacion": "45",
+            "veces": 5
+          },
+          {
+            "terminacion": "12",
+            "veces": 4
+          },
+          {
+            "terminacion": "32",
+            "veces": 4
+          },
+          {
+            "terminacion": "66",
+            "veces": 4
+          }
+        ],
+        "digitos_top": [
+          {
+            "posicion": "C1",
+            "digito": 6,
+            "frecuencia": 23
+          },
+          {
+            "posicion": "C2",
+            "digito": 6,
+            "frecuencia": 23
+          },
+          {
+            "posicion": "C3",
+            "digito": 7,
+            "frecuencia": 19
+          },
+          {
+            "posicion": "C4",
+            "digito": 4,
+            "frecuencia": 20
+          }
+        ]
+      }
+    ]
   },
   "sol": {
     "kpis": {

@@ -267,17 +267,16 @@ def compute_lottery_stats(nombre: str, draws_raw: list) -> dict:
 
 def compute_probabilistic_prediction(sorteos: list, label: str) -> dict:
     """
-    Calcula el número de 4 cifras con mayor puntaje probabilístico compuesto
-    por posición (C1-C4), combinando:
+    Calcula las 3 combinaciones de 4 cifras con mayor puntaje probabilístico
+    compuesto por posición (C1-C4):
       - 60% probabilidad empírica suavizada de Laplace: (freq + 1) / (N + 10)
       - 40% probabilidad acumulada geométrica por atraso: 1 - 0.9^(atraso + 1)
     """
     n = len(sorteos)
-    posiciones = []
-    numero_digits = []
+    pos_scores = []
+    pos_meta = []
 
     for pos in ["C1", "C2", "C3", "C4"]:
-        raw_scores = []
         emp_probs = []
         gap_probs = []
         freqs = []
@@ -290,35 +289,113 @@ def compute_probabilistic_prediction(sorteos: list, label: str) -> dict:
                 if s[pos] == digit:
                     atraso = idx
                     break
-            p_emp = (freq + 1.0) / (n + 10.0)
-            p_gap = 1.0 - (0.9 ** (atraso + 1))
-            emp_probs.append(p_emp)
-            gap_probs.append(p_gap)
+            emp_probs.append((freq + 1.0) / (n + 10.0))
+            gap_probs.append(1.0 - (0.9 ** (atraso + 1)))
             freqs.append(freq)
             gaps.append(atraso)
 
         sum_emp = sum(emp_probs)
         sum_gap = sum(gap_probs)
-        for digit in range(10):
-            score = 0.60 * (emp_probs[digit] / sum_emp) + 0.40 * (gap_probs[digit] / sum_gap)
-            raw_scores.append(score)
+        scores = [
+            0.60 * (emp_probs[d] / sum_emp) + 0.40 * (gap_probs[d] / sum_gap)
+            for d in range(10)
+        ]
+        pos_scores.append(scores)
+        pos_meta.append((freqs, gaps))
 
-        best_digit = max(range(10), key=lambda d: (raw_scores[d], freqs[d], gaps[d]))
-        numero_digits.append(str(best_digit))
-        posiciones.append({
-            "posicion": pos,
-            "digito": best_digit,
-            "probabilidad_pct": round(raw_scores[best_digit] * 100.0, 2),
-            "frecuencia": freqs[best_digit],
-            "atraso": gaps[best_digit],
+    # Top 3 digits per position -> 81 candidate combinations, pick top 3 distinct
+    top_digits_per_pos = [
+        sorted(range(10), key=lambda d, sc=pos_scores[i], f=pos_meta[i][0], g=pos_meta[i][1]: (sc[d], f[d], g[d]), reverse=True)[:3]
+        for i in range(4)
+    ]
+
+    candidates = []
+    for d1 in top_digits_per_pos[0]:
+        for d2 in top_digits_per_pos[1]:
+            for d3 in top_digits_per_pos[2]:
+                for d4 in top_digits_per_pos[3]:
+                    ds = (d1, d2, d3, d4)
+                    joint = pos_scores[0][d1] * pos_scores[1][d2] * pos_scores[2][d3] * pos_scores[3][d4]
+                    candidates.append((joint, ds))
+    candidates.sort(key=lambda x: x[0], reverse=True)
+
+    pos_names = ["C1", "C2", "C3", "C4"]
+    opciones = []
+    for rank, (joint, ds) in enumerate(candidates[:3], start=1):
+        opciones.append({
+            "ranking": rank,
+            "numero": "".join(str(d) for d in ds),
+            "puntaje": round(joint * 10000.0, 2),
+            "posiciones": [
+                {
+                    "posicion": pos_names[i],
+                    "digito": ds[i],
+                    "probabilidad_pct": round(pos_scores[i][ds[i]] * 100.0, 2),
+                    "frecuencia": pos_meta[i][0][ds[i]],
+                    "atraso": pos_meta[i][1][ds[i]],
+                }
+                for i in range(4)
+            ],
         })
 
     return {
         "nombre": label,
         "total_sorteos": n,
-        "numero": "".join(numero_digits),
-        "posiciones": posiciones,
+        "numero": opciones[0]["numero"],
+        "posiciones": opciones[0]["posiciones"],
+        "opciones": opciones,
     }
+
+
+def compute_seasonal_stats(sorteos: list) -> list:
+    """Calcula números y terminaciones más frecuentes por temporadas de tiempo."""
+    if not sorteos:
+        return []
+
+    max_date = dt.date.fromisoformat(sorteos[0]["Fecha"])
+    d30 = (max_date - dt.timedelta(days=30)).isoformat()
+    d90 = (max_date - dt.timedelta(days=90)).isoformat()
+
+    seasons_def = [
+        ("30d", "Últimos 30 días", lambda s: s["Fecha"] >= d30),
+        ("90d", "Últimos 90 días", lambda s: s["Fecha"] >= d90),
+        ("T1", "T1 2026 (Ene–Mar)", lambda s: "2026-01-01" <= s["Fecha"] <= "2026-03-31"),
+        ("T2", "T2 2026 (Abr–Jun)", lambda s: "2026-04-01" <= s["Fecha"] <= "2026-06-30"),
+        ("T3", "T3 2026 (Jul–Sep)", lambda s: "2026-07-01" <= s["Fecha"] <= "2026-09-30"),
+        ("T4", "T4 2026 (Oct–Dic)", lambda s: "2026-10-01" <= s["Fecha"] <= "2026-12-31"),
+    ]
+
+    result = []
+    for key, label, pred in seasons_def:
+        subset = [s for s in sorteos if pred(s)]
+        if not subset:
+            continue
+
+        num_counts = {}
+        ult2_counts = {}
+        for s in subset:
+            num_counts[s["Numero"]] = num_counts.get(s["Numero"], 0) + 1
+            ult2_counts[s["Ult2"]] = ult2_counts.get(s["Ult2"], 0) + 1
+
+        numeros_top = sorted(num_counts.items(), key=lambda x: (-x[1], x[0]))[:5]
+        terminaciones_top = sorted(ult2_counts.items(), key=lambda x: (-x[1], x[0]))[:5]
+
+        digitos_top = []
+        for pos in ["C1", "C2", "C3", "C4"]:
+            best_d = max(range(10), key=lambda d: sum(1 for s in subset if s[pos] == d))
+            best_f = sum(1 for s in subset if s[pos] == best_d)
+            digitos_top.append({"posicion": pos, "digito": best_d, "frecuencia": best_f})
+
+        result.append({
+            "id": key,
+            "nombre": label,
+            "total_sorteos": len(subset),
+            "numeros_top": [{"numero": k, "veces": v} for k, v in numeros_top],
+            "terminaciones_top": [{"terminacion": k, "veces": v} for k, v in terminaciones_top],
+            "digitos_top": digitos_top,
+        })
+
+    return result
 
 
 def main():
@@ -381,7 +458,13 @@ def main():
     predicciones = {
         "sol": compute_probabilistic_prediction(sol_stats["sorteos"], "Astro Sol"),
         "luna": compute_probabilistic_prediction(luna_stats["sorteos"], "Astro Luna"),
-        "ambos": compute_probabilistic_prediction(ambos_sorteos, "Ambos (Sol + Luna)"),
+        "ambos": compute_probabilistic_prediction(ambos_sorteos, "Ambos"),
+    }
+
+    temporadas = {
+        "sol": compute_seasonal_stats(sol_stats["sorteos"]),
+        "luna": compute_seasonal_stats(luna_stats["sorteos"]),
+        "ambos": compute_seasonal_stats(ambos_sorteos),
     }
 
     now_utc = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
@@ -392,14 +475,9 @@ def main():
             "fecha_inicio_estudio": START_DATE.isoformat(),
             "muestra_sol": sol_stats["kpis"]["total_sorteos"],
             "muestra_luna": luna_stats["kpis"]["total_sorteos"],
-            "nota_metodologica": (
-                "Cada sorteo de Súper Astro es un evento independiente y equiprobable "
-                "(probabilidad exacta de 1/10.000 para las 4 cifras). Las estadísticas y "
-                "el puntaje probabilístico reflejan únicamente el comportamiento histórico "
-                "desde enero de 2026."
-            ),
         },
         "predicciones": predicciones,
+        "temporadas": temporadas,
         "sol": sol_stats,
         "luna": luna_stats,
     }
