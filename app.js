@@ -851,6 +851,7 @@ function handleConsult(event) {
 
   errEl.classList.add('hidden');
   const digits = raw.split('').map(Number);
+  const ult3 = raw.slice(1, 4);
   const ult2 = raw.slice(2, 4);
   const suma = digits.reduce((a, b) => a + b, 0);
   const pares = digits.filter((d) => d % 2 === 0).length;
@@ -864,10 +865,11 @@ function handleConsult(event) {
     const total = lot.kpis.total_sorteos;
     const isSol = key === 'sol';
     const title = isSol ? 'Astro Sol' : 'Astro Luna';
-    const borderClass = isSol ? 'border-amber-500/40' : 'border-indigo-500/40';
-    const badgeClass = isSol ? 'bg-amber-500/20 text-amber-300' : 'bg-indigo-500/20 text-indigo-300';
+    const borderClass = isSol ? 'border-astroyellow/45' : 'border-astrosky/55';
+    const badgeClass = isSol ? 'bg-astroyellow text-astroblue' : 'bg-astrosky/40 text-white';
 
     const exactMatches = lot.sorteos.filter((s) => s.Numero === raw);
+    const ult3Matches = lot.sorteos.filter((s) => s.Numero.slice(1, 4) === ult3);
     const ult2Matches = lot.sorteos.filter((s) => s.Ult2 === ult2);
     const parItem = lot.paridad_dist.find((p) => p.Patron === paridad) || { Frecuencia: 0, Porcentaje: 0 };
     const ranItem = lot.rango_dist.find((r) => r.Patron === rango) || { Frecuencia: 0, Porcentaje: 0 };
@@ -876,49 +878,58 @@ function handleConsult(event) {
       const d = digits[idx];
       const info = lot.frecuencia_por_posicion[pos].find((x) => x.Digito === d);
       return `
-        <tr class="border-t border-slate-800/70">
-          <td class="py-1.5 px-2 font-medium text-slate-300">${pos}</td>
+        <tr class="border-t border-astrosky/20">
+          <td class="py-1.5 px-2 font-medium text-blue-200">${pos}</td>
           <td class="py-1.5 px-2 text-center font-mono font-bold text-white">${d}</td>
-          <td class="py-1.5 px-2 text-right font-mono">${info.Frecuencia} / ${total}</td>
-          <td class="py-1.5 px-2 text-right font-mono text-slate-300">${info.Porcentaje.toFixed(1)}%</td>
-          <td class="py-1.5 px-2 text-right font-mono ${info.Atraso_Actual >= 20 ? 'text-amber-400 font-bold' : 'text-slate-200'}">${info.Atraso_Actual}</td>
+          <td class="py-1.5 px-2 text-right font-mono">${info.Frecuencia}/${total}</td>
+          <td class="py-1.5 px-2 text-right font-mono text-blue-100">${info.Porcentaje.toFixed(1)}%</td>
+          <td class="py-1.5 px-2 text-right font-mono ${info.Atraso_Actual >= 20 ? 'text-astroyellow font-bold' : 'text-blue-100'}">${info.Atraso_Actual}</td>
         </tr>
       `;
     }).join('');
 
     const exactHtml = exactMatches.length > 0
-      ? `<p class="text-emerald-400 font-semibold text-sm">¡Sí salió ${exactMatches.length} ${exactMatches.length === 1 ? 'vez' : 'veces'}!</p>
-         <ul class="mt-1 text-xs text-slate-300 space-y-0.5">${exactMatches.map((m) => `<li>• ${formatFechaLarga(m.Fecha)} (Sorteo #${m.Sorteo})</li>`).join('')}</ul>`
-      : `<p class="text-slate-400 text-sm">No ha salido como ganador exacto en los ${total} sorteos analizados.</p>`;
+      ? `<p class="text-emerald-400 font-bold text-sm">${exactMatches.length} ${exactMatches.length === 1 ? 'vez' : 'veces'}</p>
+         <ul class="mt-1 text-xs text-blue-100 space-y-0.5">${exactMatches.map((m) => `<li>${formatFechaLarga(m.Fecha)}</li>`).join('')}</ul>`
+      : `<p class="text-blue-200/75 text-sm">Nunca ha salido ganador.</p>`;
+
+    const ult3Html = ult3Matches.length > 0
+      ? `<p class="text-astroyellow font-bold text-sm">${ult3Matches.length} ${ult3Matches.length === 1 ? 'vez' : 'veces'} (${((ult3Matches.length / total) * 100).toFixed(1)}%)</p>
+         <p class="mt-1 text-xs text-blue-200/75">${ult3Matches.slice(0, 5).map((m) => `${formatFechaLarga(m.Fecha)} (${m.Numero})`).join(' · ')}</p>`
+      : `<p class="text-blue-200/75 text-sm">Nunca ha salido.</p>`;
 
     const ult2Html = ult2Matches.length > 0
-      ? `<p class="text-sky-300 font-semibold text-sm">${ult2Matches.length} ${ult2Matches.length === 1 ? 'vez' : 'veces'} (${((ult2Matches.length / total) * 100).toFixed(1)}%)</p>
-         <p class="mt-1 text-xs text-slate-400">Fechas: ${ult2Matches.map((m) => `${formatFechaLarga(m.Fecha)} (${m.Numero})`).join(', ')}</p>`
-      : `<p class="text-slate-400 text-sm">La terminación <b class="font-mono text-white">${ult2}</b> no ha salido en los ${total} sorteos analizados.</p>`;
+      ? `<p class="text-sky-300 font-bold text-sm">${ult2Matches.length} ${ult2Matches.length === 1 ? 'vez' : 'veces'} (${((ult2Matches.length / total) * 100).toFixed(1)}%)</p>
+         <p class="mt-1 text-xs text-blue-200/75">${ult2Matches.slice(0, 5).map((m) => `${formatFechaLarga(m.Fecha)} (${m.Numero})`).join(' · ')}</p>`
+      : `<p class="text-blue-200/75 text-sm">Nunca ha salido.</p>`;
 
     return `
-      <div class="rounded-xl border ${borderClass} bg-slate-950/70 p-5 space-y-4">
+      <div class="rounded-xl border ${borderClass} bg-slatebg/85 p-5 space-y-4">
         <div class="flex items-center justify-between">
-          <h3 class="font-bold text-white text-base">${title}</h3>
+          <h3 class="font-black text-white text-base">${title}</h3>
           <span class="font-mono text-lg font-black tracking-widest px-3 py-0.5 rounded-lg ${badgeClass}">${raw}</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
-            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Historial exacto (${total} sorteos)</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="rounded-lg bg-cardbg/80 p-3 border border-astrosky/30">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300/75 mb-1">4 cifras</p>
             ${exactHtml}
           </div>
-          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
-            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Historial de terminación (${ult2})</p>
+          <div class="rounded-lg bg-cardbg/80 p-3 border border-astrosky/30">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300/75 mb-1">Últimas 3 (${ult3})</p>
+            ${ult3Html}
+          </div>
+          <div class="rounded-lg bg-cardbg/80 p-3 border border-astrosky/30">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300/75 mb-1">Últimas 2 (${ult2})</p>
             ${ult2Html}
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800 overflow-x-auto">
-            <p class="text-xs uppercase tracking-wider text-slate-400 mb-2">Desglose por posición (C1–C4)</p>
+          <div class="rounded-lg bg-cardbg/80 p-3 border border-astrosky/30 overflow-x-auto">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300/75 mb-2">Por posición</p>
             <table class="w-full text-xs">
-              <thead class="text-slate-400">
+              <thead class="text-blue-300/75">
                 <tr>
                   <th class="py-1 px-2 text-left">Pos</th>
                   <th class="py-1 px-2 text-center">Dígito</th>
@@ -931,19 +942,19 @@ function handleConsult(event) {
             </table>
           </div>
 
-          <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800 space-y-2 text-xs">
-            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Perfil del número</p>
-            <div class="flex justify-between py-1 border-b border-slate-800/70">
-              <span class="text-slate-400">Suma de cifras:</span>
-              <span class="font-mono text-white font-semibold">${suma} <span class="text-slate-400 font-normal">(Prom. real: ${lot.suma_stats.promedio} | Teórico: 18)</span></span>
+          <div class="rounded-lg bg-cardbg/80 p-3 border border-astrosky/30 space-y-2 text-xs">
+            <p class="text-[11px] uppercase tracking-wider text-blue-300/75 mb-1">Perfil</p>
+            <div class="flex justify-between py-1 border-b border-astrosky/20">
+              <span class="text-blue-200/80">Suma:</span>
+              <span class="font-mono text-white font-semibold">${suma} <span class="text-blue-300/70 font-normal">(Prom. ${lot.suma_stats.promedio})</span></span>
             </div>
-            <div class="flex justify-between py-1 border-b border-slate-800/70">
-              <span class="text-slate-400">Patrón de Paridad:</span>
-              <span class="font-mono text-white font-semibold">${paridad} <span class="text-slate-400 font-normal">(${parItem.Frecuencia} sorteos · ${parItem.Porcentaje}%)</span></span>
+            <div class="flex justify-between py-1 border-b border-astrosky/20">
+              <span class="text-blue-200/80">Paridad:</span>
+              <span class="font-mono text-white font-semibold">${paridad} <span class="text-blue-300/70 font-normal">(${parItem.Porcentaje}%)</span></span>
             </div>
             <div class="flex justify-between py-1">
-              <span class="text-slate-400">Patrón de Rango (0–4 / 5–9):</span>
-              <span class="font-mono text-white font-semibold">${rango} <span class="text-slate-400 font-normal">(${ranItem.Frecuencia} sorteos · ${ranItem.Porcentaje}%)</span></span>
+              <span class="text-blue-200/80">Rango:</span>
+              <span class="font-mono text-white font-semibold">${rango} <span class="text-blue-300/70 font-normal">(${ranItem.Porcentaje}%)</span></span>
             </div>
           </div>
         </div>
