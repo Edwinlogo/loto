@@ -1,0 +1,39 @@
+name: Actualizar resultados diarios de Súper Astro
+
+on:
+  schedule:
+    # Astro Sol sortea ~2:30 PM COT (19:30 UTC) y Astro Luna ~10:30 PM COT (03:30 UTC)
+    # Ejecutamos dos veces al día para capturar ambos sorteos automáticamente
+    - cron: '30 20 * * *'
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Actualizar sorteos y estadísticas
+        run: python3 scripts/update_data.py
+
+      - name: Confirmar y subir cambios si hay nuevos sorteos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/astro_stats.json; then
+            git add data/astro_stats.json
+            git commit -m "chore: actualizar sorteos Súper Astro ($(date -u +'%Y-%m-%d'))"
+            git push
+          else
+            echo "Sin nuevos sorteos para actualizar."
+          fi

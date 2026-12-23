@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Súper Astro — Dashboard Estadístico (Últimos 200 Sorteos)</title>
+  <title>Súper Astro — Dashboard Estadístico (2026)</title>
+  <link rel="icon" type="image/png" href="assets/superastro-icon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
@@ -38,12 +39,12 @@
   <header class="sticky top-0 z-30 border-b border-slate-800 bg-slatebg/90 backdrop-blur">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-indigo-500 text-slate-950 font-black text-sm">SA</span>
+        <div class="flex items-center gap-3">
+          <img src="assets/superastro-icon.png" alt="Logo oficial Súper Astro" class="h-10 w-10 rounded-lg object-contain shrink-0" />
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Súper Astro — Análisis Estadístico</h1>
         </div>
         <p id="headerSubtitle" class="text-xs sm:text-sm text-slate-400 mt-1">
-          Últimos 200 sorteos reales por lotería · Solo 4 cifras (0000–9999) · Sin signos zodiacales
+          Todos los sorteos reales desde enero de 2026 · Actualización automática diaria · Solo 4 cifras (0000–9999)
         </p>
       </div>
 
@@ -66,6 +67,24 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
     <!-- Loading / Error Banner -->
     <div id="statusBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/40 p-4 text-rose-200 text-sm"></div>
+
+    <!-- 0. Número con mayor probabilidad estadística para el siguiente sorteo -->
+    <section id="secPredicciones" class="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/90 to-slate-950/90 p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+            <span>🎯</span> Número Probabilísticamente Más Favorable (Siguiente Sorteo)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+            Combinación de 4 cifras con mayor puntaje compuesto por posición (60% frecuencia empírica suavizada + 40% probabilidad por atraso) en cada caso de estudio.
+          </p>
+        </div>
+      </div>
+      <div id="prediccionesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <p class="mt-4 text-xs text-slate-500 italic">
+        Nota: Cada sorteo real de Súper Astro es independiente y equiprobable (1/10.000). Este indicador resume únicamente la tendencia estadística histórica desde enero de 2026.
+      </p>
+    </section>
 
     <!-- 1. Resumen General (KPIs) -->
     <section id="secResumen">
@@ -128,15 +147,15 @@
       <div id="consultorResult" class="mt-6 space-y-6 hidden"></div>
 
       <p class="mt-5 text-xs text-slate-500 italic border-t border-slate-800/80 pt-3">
-        Nota metodológica: Cada sorteo de Súper Astro es independiente y equiprobable (probabilidad exacta de 1/10.000 para las 4 cifras). Las métricas presentadas describen únicamente el comportamiento histórico de la muestra de 200 sorteos y no predicen resultados futuros.
+        Nota metodológica: Cada sorteo de Súper Astro es independiente y equiprobable (probabilidad exacta de 1/10.000 para las 4 cifras). Las métricas presentadas describen únicamente el comportamiento histórico de los sorteos desde enero de 2026 y no garantizan resultados futuros.
       </p>
     </section>
 
     <!-- 3. Gráficos Interactivos (Vista Individual: Sol o Luna) -->
     <section id="secChartsSingle" class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-          <span>📈</span> Frecuencia de dígitos (0–9) por posición (Línea punteada = Esperado: 20)
+        <h2 id="freqChartTitle" class="text-lg font-semibold text-white flex items-center gap-2">
+          <span>📈</span> Frecuencia de dígitos (0–9) por posición (Línea punteada = Esperado)
         </h2>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -192,8 +211,8 @@
 
     <!-- 3B. Gráficos Comparativa (Sol vs Luna) -->
     <section id="secChartsComp" class="hidden space-y-6">
-      <h2 class="text-lg font-semibold text-white flex items-center gap-2">
-        <span>⚖️</span> Comparativa Directa: Astro Sol vs. Astro Luna (N = 200 c/u)
+      <h2 id="compChartTitle" class="text-lg font-semibold text-white flex items-center gap-2">
+        <span>⚖️</span> Comparativa Directa: Astro Sol vs. Astro Luna (Desde enero de 2026)
       </h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
@@ -248,7 +267,7 @@
               <th class="py-2 px-3 text-center">Dígito</th>
               <th class="py-2 px-3 text-right">Frec.</th>
               <th class="py-2 px-3 text-right">%</th>
-              <th class="py-2 px-3 text-right">Dif. vs 20</th>
+              <th id="thDiffEsperado" class="py-2 px-3 text-right">Dif. vs Esp.</th>
               <th class="py-2 px-3 text-right">Atraso (Gap)</th>
             </tr>
           </thead>
@@ -257,12 +276,12 @@
       </div>
     </section>
 
-    <!-- 5. Tabla Consultable de los 200 Sorteos -->
+    <!-- 5. Tabla Consultable de Sorteos -->
     <section id="secDrawsTable" class="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
         <div>
-          <h3 class="text-base font-semibold text-white">🗂️ Historial de los 200 Sorteos</h3>
-          <p id="drawsCountLabel" class="text-xs text-slate-400 mt-0.5">Mostrando 200 registros</p>
+          <h3 id="drawsTableTitle" class="text-base font-semibold text-white">🗂️ Historial de Sorteos (Desde enero de 2026)</h3>
+          <p id="drawsCountLabel" class="text-xs text-slate-400 mt-0.5">Cargando registros...</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <input
@@ -315,7 +334,7 @@
   </main>
 
   <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-    Dashboard Súper Astro (4 cifras) · Datos oficiales de superastro.com.co · Generado localmente
+    Dashboard Súper Astro (4 cifras) · Datos oficiales de superastro.com.co · Actualización automática diaria
   </footer>
 
   <script src="app.js"></script>

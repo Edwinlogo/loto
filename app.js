@@ -14,16 +14,118 @@ Chart.defaults.color = '#94a3b8';
 Chart.defaults.borderColor = 'rgba(51, 65, 85, 0.45)';
 Chart.defaults.font.family = 'ui-sans-serif, system-ui, -apple-system, sans-serif';
 
+const DIAS_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const MESES_ES = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+function formatFechaLarga(isoDate) {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}/.test(isoDate)) return isoDate || '';
+  const [y, m, d] = isoDate.slice(0, 10).split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const diaSemana = DIAS_ES[dt.getUTCDay()];
+  const mes = MESES_ES[m - 1];
+  return `${diaSemana} ${d} de ${mes} de ${y}`;
+}
+
+function quickAnalyze(numero, scope) {
+  document.getElementById('inputNumero').value = numero;
+  document.getElementById('selectScope').value = scope;
+  handleConsult({ preventDefault() {} });
+  document.getElementById('secConsultor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderPredicciones() {
+  const grid = document.getElementById('prediccionesGrid');
+  if (!DATA.predicciones) return;
+
+  const configs = [
+    {
+      key: 'sol',
+      icon: '☀️',
+      scope: 'sol',
+      border: 'border-amber-500/40',
+      glow: 'from-amber-500/10 to-slate-950/90',
+      accent: 'text-amber-400',
+      pill: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+      btn: 'bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/30',
+    },
+    {
+      key: 'luna',
+      icon: '🌙',
+      scope: 'luna',
+      border: 'border-indigo-500/40',
+      glow: 'from-indigo-500/10 to-slate-950/90',
+      accent: 'text-indigo-400',
+      pill: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
+      btn: 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border-indigo-500/30',
+    },
+    {
+      key: 'ambos',
+      icon: '⚖️',
+      scope: 'ambas',
+      border: 'border-teal-500/40',
+      glow: 'from-teal-500/10 to-slate-950/90',
+      accent: 'text-teal-400',
+      pill: 'bg-teal-500/20 text-teal-300 border-teal-500/30',
+      btn: 'bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border-teal-500/30',
+    },
+  ];
+
+  grid.innerHTML = configs.map((cfg) => {
+    const p = DATA.predicciones[cfg.key];
+    if (!p) return '';
+    const digitsHtml = p.posiciones.map((pos) => `
+      <div class="rounded-lg bg-slate-900/90 border border-slate-800 p-2 text-center">
+        <span class="block text-[10px] uppercase text-slate-400">${pos.posicion}</span>
+        <span class="block font-mono text-lg font-black text-white">${pos.digito}</span>
+        <span class="block text-[10px] ${cfg.accent} font-semibold">${pos.probabilidad_pct.toFixed(1)}%</span>
+        <span class="block text-[10px] text-slate-500">F:${pos.frecuencia} · A:${pos.atraso}</span>
+      </div>
+    `).join('');
+
+    return `
+      <div class="rounded-2xl border ${cfg.border} bg-gradient-to-b ${cfg.glow} p-5 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-bold text-sm ${cfg.accent}">${cfg.icon} ${p.nombre}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
+        </div>
+
+        <div class="text-center py-2">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Número sugerido</p>
+          <p class="font-mono text-4xl font-black tracking-[0.22em] text-white">${p.numero}</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2">
+          ${digitsHtml}
+        </div>
+
+        <button
+          type="button"
+          onclick="quickAnalyze('${p.numero}', '${cfg.scope}')"
+          class="w-full rounded-lg border ${cfg.btn} py-1.5 text-xs font-semibold transition-colors"
+        >
+          Ver análisis completo de ${p.numero} →
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
 async function init() {
   try {
     const res = await fetch('data/astro_stats.json');
     if (!res.ok) throw new Error(`HTTP ${res.status} al cargar data/astro_stats.json`);
     DATA = await res.json();
-    document.getElementById('metaGenerated').textContent = `Actualizado: ${DATA.metadata.generado_en}`;
+    const fechaGen = formatFechaLarga(DATA.metadata.generado_en.slice(0, 10));
+    const horaGen = DATA.metadata.generado_en.slice(11);
+    document.getElementById('metaGenerated').textContent = `Actualizado: ${fechaGen} (${horaGen})`;
+    renderPredicciones();
     setMode('sol');
   } catch (err) {
     const banner = document.getElementById('statusBanner');
-    banner.textContent = `Error cargando los datos (${err.message}). Asegúrate de abrir el dashboard mediante un servidor local (ej. python3 -m http.server 8000 --directory web).`;
+    banner.textContent = `Error cargando los datos (${err.message}). Asegúrate de abrir el dashboard mediante un servidor local (ej. python3 -m http.server 8000).`;
     banner.classList.remove('hidden');
   }
 }
@@ -70,10 +172,11 @@ function renderKPIs() {
           <span class="text-amber-400 font-bold text-base">☀️ Astro Sol (N=${s.total_sorteos})</span>
           <span class="font-mono text-xl font-black text-white bg-amber-500/20 px-3 py-1 rounded-lg">${s.ultimo_sorteo.numero}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-xs text-slate-300">
-          <div><span class="text-slate-500 block">Rango de fechas</span>${s.fecha_inicio} → ${s.fecha_fin}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+          <div><span class="text-slate-500 block">Desde</span>${formatFechaLarga(s.fecha_inicio)}</div>
+          <div><span class="text-slate-500 block">Hasta</span>${formatFechaLarga(s.fecha_fin)}</div>
           <div><span class="text-slate-500 block">Suma promedio</span><b class="text-white">${s.suma_promedio}</b> (teórico 18)</div>
-          <div class="col-span-2"><span class="text-slate-500 block">Chi-cuadrado (C1–C4)</span><b class="text-emerald-400">${s.chi2_resumen}</b></div>
+          <div><span class="text-slate-500 block">Chi-cuadrado (C1–C4)</span><b class="text-emerald-400">${s.chi2_resumen}</b></div>
         </div>
       </div>
       <div class="rounded-2xl border border-indigo-500/30 bg-slate-900/70 p-5">
@@ -81,10 +184,11 @@ function renderKPIs() {
           <span class="text-indigo-400 font-bold text-base">🌙 Astro Luna (N=${l.total_sorteos})</span>
           <span class="font-mono text-xl font-black text-white bg-indigo-500/20 px-3 py-1 rounded-lg">${l.ultimo_sorteo.numero}</span>
         </div>
-        <div class="grid grid-cols-2 gap-3 text-xs text-slate-300">
-          <div><span class="text-slate-500 block">Rango de fechas</span>${l.fecha_inicio} → ${l.fecha_fin}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+          <div><span class="text-slate-500 block">Desde</span>${formatFechaLarga(l.fecha_inicio)}</div>
+          <div><span class="text-slate-500 block">Hasta</span>${formatFechaLarga(l.fecha_fin)}</div>
           <div><span class="text-slate-500 block">Suma promedio</span><b class="text-white">${l.suma_promedio}</b> (teórico 18)</div>
-          <div class="col-span-2"><span class="text-slate-500 block">Chi-cuadrado (C1–C4)</span><b class="text-emerald-400">${l.chi2_resumen}</b></div>
+          <div><span class="text-slate-500 block">Chi-cuadrado (C1–C4)</span><b class="text-emerald-400">${l.chi2_resumen}</b></div>
         </div>
       </div>
     `;
@@ -97,8 +201,8 @@ function renderKPIs() {
   grid.innerHTML = `
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
       <p class="text-xs text-slate-400">Rango de fechas</p>
-      <p class="text-sm font-semibold text-white mt-1">${k.fecha_inicio}</p>
-      <p class="text-xs text-slate-400">hasta <span class="text-slate-200 font-medium">${k.fecha_fin}</span></p>
+      <p class="text-xs font-semibold text-white mt-1.5">${formatFechaLarga(k.fecha_inicio)}</p>
+      <p class="text-xs text-slate-400 mt-1">hasta <span class="text-slate-200 font-medium block">${formatFechaLarga(k.fecha_fin)}</span></p>
     </div>
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
       <p class="text-xs text-slate-400">Total analizado</p>
@@ -113,7 +217,8 @@ function renderKPIs() {
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
       <p class="text-xs text-slate-400">Último ganador</p>
       <p class="text-2xl font-mono font-black ${accent} tracking-widest mt-1">${k.ultimo_sorteo.numero}</p>
-      <p class="text-xs text-slate-400">Sorteo #${k.ultimo_sorteo.sorteo} (${k.ultimo_sorteo.fecha})</p>
+      <p class="text-xs text-slate-400">Sorteo #${k.ultimo_sorteo.sorteo}</p>
+      <p class="text-[11px] text-slate-400 mt-0.5">${formatFechaLarga(k.ultimo_sorteo.fecha)}</p>
     </div>
     <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
       <p class="text-xs text-slate-400">Chi-cuadrado (C1–C4)</p>
@@ -127,13 +232,20 @@ function renderSingleCharts() {
   const lot = DATA[currentMode];
   const palette = COLORS[currentMode];
   const digits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  const esperado = +(lot.kpis.total_sorteos / 10).toFixed(1);
 
-  // 1. Frecuencias C1..C4 con línea de referencia en 20
+  const freqTitle = document.getElementById('freqChartTitle');
+  if (freqTitle) {
+    freqTitle.innerHTML = `<span>📈</span> Frecuencia de dígitos (0–9) por posición (Línea punteada = Esperado: ${esperado})`;
+  }
+
+  // 1. Frecuencias C1..C4 con línea de referencia dinámica
   ['C1', 'C2', 'C3', 'C4'].forEach((pos) => {
     const canvasId = `chartFreq${pos}`;
     destroyChart(canvasId);
     const items = lot.frecuencia_por_posicion[pos];
     const counts = items.map((x) => x.Frecuencia);
+    const maxCount = Math.max(...counts, esperado);
     charts[canvasId] = new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: {
@@ -156,14 +268,14 @@ function renderSingleCharts() {
             annotations: {
               expectedLine: {
                 type: 'line',
-                yMin: 20,
-                yMax: 20,
+                yMin: esperado,
+                yMax: esperado,
                 borderColor: '#f43f5e',
                 borderWidth: 2,
                 borderDash: [6, 4],
                 label: {
                   display: true,
-                  content: 'Esperado (20)',
+                  content: `Esperado (${esperado})`,
                   position: 'end',
                   backgroundColor: 'rgba(244, 63, 94, 0.85)',
                   color: '#fff',
@@ -173,7 +285,7 @@ function renderSingleCharts() {
             },
           },
         },
-        scales: { y: { beginAtZero: true, suggestedMax: 32 } },
+        scales: { y: { beginAtZero: true, suggestedMax: Math.ceil(maxCount * 1.15) } },
       },
     });
   });
@@ -396,7 +508,12 @@ function renderChi2Table() {
 
 function renderFreqTable() {
   const pos = document.getElementById('selectPosTable').value;
-  const rows = DATA[currentMode].frecuencia_por_posicion[pos];
+  const lot = DATA[currentMode];
+  const esperado = +(lot.kpis.total_sorteos / 10).toFixed(1);
+  const thDiff = document.getElementById('thDiffEsperado');
+  if (thDiff) thDiff.textContent = `Dif. vs ${esperado}`;
+
+  const rows = lot.frecuencia_por_posicion[pos];
   document.getElementById('tbodyFreq').innerHTML = rows.map((r) => {
     const diffClass = r.Diferencia > 0 ? 'text-emerald-400' : (r.Diferencia < 0 ? 'text-rose-400' : 'text-slate-400');
     const diffSign = r.Diferencia > 0 ? '+' : '';
@@ -427,10 +544,14 @@ function renderDrawsTable() {
   const u2 = document.getElementById('filterUlt2').value.trim();
   const par = document.getElementById('filterParidad').value;
 
+  const total = DATA[currentMode].sorteos.length;
   let rows = [...DATA[currentMode].sorteos];
   if (q) {
     rows = rows.filter((r) =>
-      r.Numero.includes(q) || r.Fecha.toLowerCase().includes(q) || String(r.Sorteo).includes(q)
+      r.Numero.includes(q)
+      || r.Fecha.toLowerCase().includes(q)
+      || formatFechaLarga(r.Fecha).toLowerCase().includes(q)
+      || String(r.Sorteo).includes(q)
     );
   }
   if (u2) {
@@ -452,11 +573,11 @@ function renderDrawsTable() {
     return 0;
   });
 
-  document.getElementById('drawsCountLabel').textContent = `Mostrando ${rows.length} de 200 registros`;
+  document.getElementById('drawsCountLabel').textContent = `Mostrando ${rows.length} de ${total} registros`;
   const accent = currentMode === 'sol' ? 'text-amber-300' : 'text-indigo-300';
   document.getElementById('tbodyDraws').innerHTML = rows.map((r) => `
     <tr class="hover:bg-slate-800/40">
-      <td class="py-2 px-3 font-mono text-xs text-slate-300">${r.Fecha}</td>
+      <td class="py-2 px-3 text-xs text-slate-300 whitespace-nowrap">${formatFechaLarga(r.Fecha)}</td>
       <td class="py-2 px-3 font-mono text-xs text-slate-400">${r.Sorteo}</td>
       <td class="py-2 px-3 text-center font-mono font-bold text-base tracking-widest ${accent}">${r.Numero}</td>
       <td class="py-2 px-2 text-center font-mono text-slate-300">${r.C1}</td>
@@ -498,6 +619,7 @@ function handleConsult(event) {
   const targets = scope === 'ambas' ? ['sol', 'luna'] : [scope];
   const cardsHtml = targets.map((key) => {
     const lot = DATA[key];
+    const total = lot.kpis.total_sorteos;
     const isSol = key === 'sol';
     const title = isSol ? '☀️ Astro Sol' : '🌙 Astro Luna';
     const borderClass = isSol ? 'border-amber-500/40' : 'border-indigo-500/40';
@@ -515,7 +637,7 @@ function handleConsult(event) {
         <tr class="border-t border-slate-800/70">
           <td class="py-1.5 px-2 font-medium text-slate-300">${pos}</td>
           <td class="py-1.5 px-2 text-center font-mono font-bold text-white">${d}</td>
-          <td class="py-1.5 px-2 text-right font-mono">${info.Frecuencia} / 200</td>
+          <td class="py-1.5 px-2 text-right font-mono">${info.Frecuencia} / ${total}</td>
           <td class="py-1.5 px-2 text-right font-mono text-slate-300">${info.Porcentaje.toFixed(1)}%</td>
           <td class="py-1.5 px-2 text-right font-mono ${info.Atraso_Actual >= 20 ? 'text-amber-400 font-bold' : 'text-slate-200'}">${info.Atraso_Actual}</td>
         </tr>
@@ -524,13 +646,13 @@ function handleConsult(event) {
 
     const exactHtml = exactMatches.length > 0
       ? `<p class="text-emerald-400 font-semibold text-sm">¡Sí salió ${exactMatches.length} ${exactMatches.length === 1 ? 'vez' : 'veces'}!</p>
-         <ul class="mt-1 text-xs text-slate-300 space-y-0.5">${exactMatches.map((m) => `<li>• ${m.Fecha} (Sorteo #${m.Sorteo})</li>`).join('')}</ul>`
-      : `<p class="text-slate-400 text-sm">No ha salido como ganador exacto en los últimos 200 sorteos.</p>`;
+         <ul class="mt-1 text-xs text-slate-300 space-y-0.5">${exactMatches.map((m) => `<li>• ${formatFechaLarga(m.Fecha)} (Sorteo #${m.Sorteo})</li>`).join('')}</ul>`
+      : `<p class="text-slate-400 text-sm">No ha salido como ganador exacto en los ${total} sorteos analizados.</p>`;
 
     const ult2Html = ult2Matches.length > 0
-      ? `<p class="text-sky-300 font-semibold text-sm">${ult2Matches.length} ${ult2Matches.length === 1 ? 'vez' : 'veces'} (${(ult2Matches.length / 2).toFixed(1)}%)</p>
-         <p class="mt-1 text-xs text-slate-400">Fechas: ${ult2Matches.map((m) => `${m.Fecha} (${m.Numero})`).join(', ')}</p>`
-      : `<p class="text-slate-400 text-sm">La terminación <b class="font-mono text-white">${ult2}</b> no ha salido en los últimos 200 sorteos.</p>`;
+      ? `<p class="text-sky-300 font-semibold text-sm">${ult2Matches.length} ${ult2Matches.length === 1 ? 'vez' : 'veces'} (${((ult2Matches.length / total) * 100).toFixed(1)}%)</p>
+         <p class="mt-1 text-xs text-slate-400">Fechas: ${ult2Matches.map((m) => `${formatFechaLarga(m.Fecha)} (${m.Numero})`).join(', ')}</p>`
+      : `<p class="text-slate-400 text-sm">La terminación <b class="font-mono text-white">${ult2}</b> no ha salido en los ${total} sorteos analizados.</p>`;
 
     return `
       <div class="rounded-xl border ${borderClass} bg-slate-950/70 p-5 space-y-4">
@@ -541,7 +663,7 @@ function handleConsult(event) {
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
-            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Historial exacto (200 sorteos)</p>
+            <p class="text-xs uppercase tracking-wider text-slate-400 mb-1">Historial exacto (${total} sorteos)</p>
             ${exactHtml}
           </div>
           <div class="rounded-lg bg-slate-900/80 p-3 border border-slate-800">
