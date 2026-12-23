@@ -83,24 +83,34 @@ function quickAnalyze(numero, scope) {
 let seasonScope = 'sol';
 let seasonPeriod = 'mes'; // 'semana' | 'mes' | 'anio' | 'rango'
 
+function updateSeasonButtons() {
+  const isLight = seasonScope === 'sol' || seasonScope === 'ambos';
+  const active = isLight
+    ? 'px-3 py-1 rounded-md text-xs font-black bg-astroblue text-astroyellow'
+    : 'px-3 py-1 rounded-md text-xs font-black bg-astroyellow text-astroblue';
+  const inactive = isLight
+    ? 'px-3 py-1 rounded-md text-xs font-bold text-astroblue/75 hover:text-astroblue'
+    : 'px-3 py-1 rounded-md text-xs font-bold text-blue-200 hover:text-astroyellow';
+
+  document.getElementById('btnTempSol').className = seasonScope === 'sol' ? active : inactive;
+  document.getElementById('btnTempLuna').className = seasonScope === 'luna' ? active : inactive;
+  document.getElementById('btnTempAmbos').className = seasonScope === 'ambos' ? active : inactive;
+
+  document.getElementById('btnPerSemana').className = seasonPeriod === 'semana' ? active : inactive;
+  document.getElementById('btnPerMes').className = seasonPeriod === 'mes' ? active : inactive;
+  document.getElementById('btnPerAnio').className = seasonPeriod === 'anio' ? active : inactive;
+  document.getElementById('btnPerRango').className = seasonPeriod === 'rango' ? active : inactive;
+}
+
 function setSeasonScope(scope) {
   seasonScope = scope;
-  const active = 'px-3 py-1 rounded-md text-xs font-black bg-astroyellow text-astroblue';
-  const inactive = 'px-3 py-1 rounded-md text-xs font-bold text-blue-200 hover:text-astroyellow';
-  document.getElementById('btnTempSol').className = scope === 'sol' ? active : inactive;
-  document.getElementById('btnTempLuna').className = scope === 'luna' ? active : inactive;
-  document.getElementById('btnTempAmbos').className = scope === 'ambos' ? active : inactive;
+  updateSeasonButtons();
   renderTemporadas();
 }
 
 function setSeasonPeriod(period) {
   seasonPeriod = period;
-  const active = 'px-3 py-1 rounded-md text-xs font-black bg-astroyellow text-astroblue';
-  const inactive = 'px-3 py-1 rounded-md text-xs font-bold text-blue-200 hover:text-astroyellow';
-  document.getElementById('btnPerSemana').className = period === 'semana' ? active : inactive;
-  document.getElementById('btnPerMes').className = period === 'mes' ? active : inactive;
-  document.getElementById('btnPerAnio').className = period === 'anio' ? active : inactive;
-  document.getElementById('btnPerRango').className = period === 'rango' ? active : inactive;
+  updateSeasonButtons();
   document.getElementById('seasonRangeWrap').classList.toggle('hidden', period !== 'rango');
   renderTemporadas();
 }
@@ -112,10 +122,30 @@ function shiftIsoDate(isoDate, deltaDays) {
 }
 
 function renderTemporadas() {
+  const sec = document.getElementById('secTemporadas');
   const grid = document.getElementById('temporadasGrid');
   if (!grid || !DATA) return;
 
-  const base = seasonScope === 'sol'
+  const isSol = seasonScope === 'sol';
+  const isAmbos = seasonScope === 'ambos';
+  const isLight = isSol || isAmbos;
+
+  if (sec) {
+    sec.className = isSol
+      ? 'astro-fade-up rounded-2xl border-2 border-[#d4b000] bg-gradient-to-br from-[#ffee00] to-[#f5c400] text-astroblue p-5 shadow-xl transition-colors duration-300'
+      : isAmbos
+        ? 'astro-fade-up rounded-2xl border border-slate-200 bg-white text-astroblue p-5 shadow-xl transition-colors duration-300'
+        : 'astro-fade-up rounded-2xl border border-astrosky/45 bg-cardbg/85 text-white p-5 shadow-xl shadow-blue-950/50 transition-colors duration-300';
+    const titleEl = sec.querySelector('h2');
+    if (titleEl) titleEl.className = `text-base sm:text-lg font-black ${isLight ? 'text-astroblue' : 'text-white'}`;
+    sec.querySelectorAll('.inline-flex').forEach((el) => {
+      el.className = isLight
+        ? 'inline-flex rounded-lg bg-astroblue/10 p-1 border border-astroblue/20'
+        : 'inline-flex rounded-lg bg-slatebg/90 p-1 border border-astrosky/35';
+    });
+  }
+
+  const base = isSol
     ? DATA.sol.sorteos
     : (seasonScope === 'luna' ? DATA.luna.sorteos : [...DATA.sol.sorteos, ...DATA.luna.sorteos]);
 
@@ -142,7 +172,7 @@ function renderTemporadas() {
   }
 
   if (!filtered.length) {
-    grid.innerHTML = '<p class="col-span-full text-center text-xs text-blue-200/75 py-4">Sin sorteos en el periodo seleccionado.</p>';
+    grid.innerHTML = `<p class="col-span-full text-center text-xs ${isLight ? 'text-astroblue/75' : 'text-blue-200/75'} py-4">Sin sorteos en el periodo seleccionado.</p>`;
     return;
   }
 
@@ -160,7 +190,7 @@ function renderTemporadas() {
   const top4 = countMap((s) => s.Numero);
   const top3 = countMap((s) => s.Numero.slice(1, 4));
   const top2 = countMap((s) => s.Ult2);
-  const analyzeScope = seasonScope === 'ambos' ? 'ambas' : seasonScope;
+  const analyzeScope = isAmbos ? 'ambas' : seasonScope;
 
   const categories = [
     { title: '4 Cifras', items: top4, clickable: true },
@@ -168,12 +198,26 @@ function renderTemporadas() {
     { title: 'Últimas 2', items: top2, clickable: false },
   ];
 
+  const cardCls = isSol
+    ? 'rounded-2xl border border-astroblue/20 bg-white/55 backdrop-blur-sm p-4 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-1'
+    : isAmbos
+      ? 'rounded-2xl border border-blue-900/15 bg-slate-50 p-4 flex flex-col gap-3 transition-transform duration-300 hover:-translate-y-1'
+      : 'astro-card rounded-2xl p-4 flex flex-col gap-3';
+  const catTitleCls = isLight ? 'text-sm font-black text-astroblue' : 'text-sm font-black text-white';
+  const countPillCls = isLight
+    ? 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-astroblue/10 border border-astroblue/20 text-astroblue'
+    : 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slatebg/90 border border-astrosky/35 text-blue-200';
+
   grid.innerHTML = categories.map((cat) => {
     const itemsHtml = cat.items.map(([val, cnt]) => {
       const repeated = cnt > 1;
-      const cls = repeated
-        ? 'bg-astroyellow text-astroblue font-black border-astroyellow'
-        : 'bg-slatebg/90 text-white font-bold border-astrosky/35 hover:border-astroyellow/60';
+      const cls = isLight
+        ? (repeated
+          ? 'bg-astroblue text-astroyellow font-black border-astroblue'
+          : 'bg-white text-astroblue font-bold border-astroblue/25 hover:border-astroblue')
+        : (repeated
+          ? 'bg-astroyellow text-astroblue font-black border-astroyellow'
+          : 'bg-slatebg/90 text-white font-bold border-astrosky/35 hover:border-astroyellow/60');
       if (cat.clickable) {
         return `
           <button
@@ -191,10 +235,10 @@ function renderTemporadas() {
     }).join('');
 
     return `
-      <div class="astro-card rounded-2xl p-4 flex flex-col gap-3">
+      <div class="${cardCls}">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-sm font-black text-white">${cat.title}</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slatebg/90 border border-astrosky/35 text-blue-200">${filtered.length} sorteos</span>
+          <span class="${catTitleCls}">${cat.title}</span>
+          <span class="${countPillCls}">${filtered.length} sorteos</span>
         </div>
         <div class="flex flex-wrap gap-2">${itemsHtml}</div>
       </div>
@@ -409,26 +453,32 @@ function renderPredicciones() {
     {
       key: 'sol',
       scope: 'sol',
-      border: 'border-astroyellow/50',
-      accent: 'text-astroyellow',
-      pill: 'bg-astroyellow/20 text-astroyellow border-astroyellow/40',
-      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/35 hover:border-astroyellow',
+      card: 'rounded-2xl border-2 border-[#d4b000] bg-gradient-to-b from-[#ffee00] to-[#f5c400] text-astroblue shadow-xl transition-transform duration-300 hover:-translate-y-1',
+      title: 'text-astroblue',
+      pill: 'bg-astroblue text-astroyellow border-astroblue',
+      optBtn: 'bg-white/60 hover:bg-white/85 border-astroblue/20 hover:border-astroblue',
+      digit: 'text-astroblue',
+      pct: 'text-astronav',
     },
     {
       key: 'luna',
       scope: 'luna',
-      border: 'border-astrosky/60',
-      accent: 'text-blue-300',
+      card: 'astro-card rounded-2xl border-astrosky/60',
+      title: 'text-blue-200',
       pill: 'bg-astrosky/25 text-blue-200 border-astrosky/40',
       optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astrosky/40 hover:border-blue-300',
+      digit: 'text-white astro-num-glow',
+      pct: 'text-blue-300',
     },
     {
       key: 'ambos',
       scope: 'ambas',
-      border: 'border-astroyellow/35',
-      accent: 'text-yellow-200',
-      pill: 'bg-blue-500/20 text-yellow-200 border-astroyellow/30',
-      optBtn: 'bg-slatebg/90 hover:bg-blue-900/80 border-astroyellow/30 hover:border-astroyellow',
+      card: 'rounded-2xl border border-slate-200 bg-white text-astroblue shadow-xl transition-transform duration-300 hover:-translate-y-1',
+      title: 'text-astroblue',
+      pill: 'bg-astroblue/10 text-astroblue border-astroblue/20',
+      optBtn: 'bg-slate-50 hover:bg-blue-50 border-blue-900/15 hover:border-astroblue',
+      digit: 'text-astroblue',
+      pct: 'text-blue-700',
     },
   ];
 
@@ -439,8 +489,8 @@ function renderPredicciones() {
     const opcionesHtml = p.opciones.map((opt) => {
       const colsHtml = opt.posiciones.map((pos) => `
         <div class="flex flex-col items-center justify-center">
-          <span class="font-mono text-2xl sm:text-3xl font-black text-white astro-num-glow leading-none">${pos.digito}</span>
-          <span class="font-mono text-[11px] font-bold ${cfg.accent} mt-1.5">${pos.probabilidad_pct.toFixed(1)}%</span>
+          <span class="font-mono text-2xl sm:text-3xl font-black ${cfg.digit} leading-none">${pos.digito}</span>
+          <span class="font-mono text-[11px] font-bold ${cfg.pct} mt-1.5">${pos.probabilidad_pct.toFixed(1)}%</span>
         </div>
       `).join('');
 
@@ -458,9 +508,9 @@ function renderPredicciones() {
     }).join('');
 
     return `
-      <div class="astro-card rounded-2xl border ${cfg.border} p-5 flex flex-col gap-3.5">
+      <div class="${cfg.card} p-5 flex flex-col gap-3.5">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-black text-sm ${cfg.accent}">${p.nombre}</span>
+          <span class="font-black text-sm ${cfg.title}">${p.nombre}</span>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${cfg.pill}">N = ${p.total_sorteos}</span>
         </div>
         <div class="flex flex-col gap-3">
@@ -514,21 +564,21 @@ function renderKPIs() {
   const s = DATA.sol.kpis.ultimo_sorteo;
   const l = DATA.luna.kpis.ultimo_sorteo;
   grid.innerHTML = `
-    <div class="astro-card rounded-2xl border-astroyellow/45 p-5 flex items-center justify-between gap-4">
+    <div class="rounded-2xl border-2 border-[#d4b000] bg-gradient-to-br from-[#ffee00] to-[#f5c400] text-astroblue p-5 flex items-center justify-between gap-4 shadow-xl transition-transform duration-300 hover:-translate-y-1">
       <div>
-        <p class="text-xs font-black uppercase tracking-wider text-astroyellow">Último — Astro Sol</p>
-        <p class="text-xs text-blue-200/80 mt-1">${formatFechaLarga(s.fecha)}</p>
-        <p class="text-[11px] text-blue-300/65 mt-0.5">Sorteo #${s.sorteo}</p>
+        <p class="text-xs font-black uppercase tracking-wider text-astroblue">Último — Astro Sol</p>
+        <p class="text-xs font-bold text-astroblue/85 mt-1">${formatFechaLarga(s.fecha)}</p>
+        <p class="text-[11px] font-semibold text-astroblue/70 mt-0.5">Sorteo #${s.sorteo}</p>
       </div>
-      <p class="font-mono text-4xl font-black tracking-[0.2em] text-astroyellow astro-num-glow">${s.numero}</p>
+      <p class="font-mono text-4xl font-black tracking-[0.2em] text-astroblue">${s.numero}</p>
     </div>
-    <div class="astro-card rounded-2xl border-astrosky/55 p-5 flex items-center justify-between gap-4">
+    <div class="astro-card rounded-2xl border-astrosky/60 p-5 flex items-center justify-between gap-4">
       <div>
         <p class="text-xs font-black uppercase tracking-wider text-blue-300">Último — Astro Luna</p>
         <p class="text-xs text-blue-200/80 mt-1">${formatFechaLarga(l.fecha)}</p>
         <p class="text-[11px] text-blue-300/65 mt-0.5">Sorteo #${l.sorteo}</p>
       </div>
-      <p class="font-mono text-4xl font-black tracking-[0.2em] text-blue-200 astro-num-glow">${l.numero}</p>
+      <p class="font-mono text-4xl font-black tracking-[0.2em] text-white astro-num-glow">${l.numero}</p>
     </div>
   `;
 }
