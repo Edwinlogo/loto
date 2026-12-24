@@ -2,12 +2,10 @@ name: Actualizar resultados diarios de Súper Astro
 
 on:
   schedule:
-    # Astro Sol sortea a las 4:00 PM COT (21:00 UTC) -> consultas a las 4:20 PM y 4:50 PM COT
-    - cron: '20 21 * * *'
-    - cron: '50 21 * * *'
-    # Astro Luna sortea a las 10:50 PM COT (03:50 UTC) -> consultas a las 11:10 PM y 11:40 PM COT
-    - cron: '10 4 * * *'
-    - cron: '40 4 * * *'
+    # Astro Sol: 4:30 PM UTC-5 (21:30 UTC)
+    - cron: '30 21 * * *'
+    # Astro Luna: 11:00 PM UTC-5 (04:00 UTC)
+    - cron: '0 4 * * *'
   workflow_dispatch:
 
 permissions:
