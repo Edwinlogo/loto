@@ -1,149 +1,149 @@
 {
   "metadata": {
-    "generado_en": "2026-12-29 11:57:56 UTC",
+    "generado_en": "2026-12-30 02:01:43 UTC",
     "fuente": "https://superastro.com.co/historico.php",
     "fecha_inicio_estudio": "2026-01-01",
-    "muestra_sol": 291,
+    "muestra_sol": 292,
     "muestra_luna": 362
   },
   "predicciones": {
     "sol": {
       "nombre": "Astro Sol",
-      "total_sorteos": 291,
+      "total_sorteos": 292,
       "numero": "6176",
       "posiciones": [
         {
           "posicion": "C1",
           "digito": 6,
-          "probabilidad_pct": 13.56,
+          "probabilidad_pct": 13.61,
           "frecuencia": 41,
-          "atraso": 9
+          "atraso": 10
         },
         {
           "posicion": "C2",
           "digito": 1,
-          "probabilidad_pct": 12.02,
+          "probabilidad_pct": 12.1,
           "frecuencia": 27,
-          "atraso": 40
+          "atraso": 41
         },
         {
           "posicion": "C3",
           "digito": 7,
-          "probabilidad_pct": 13.24,
+          "probabilidad_pct": 13.29,
           "frecuencia": 31,
-          "atraso": 15
+          "atraso": 16
         },
         {
           "posicion": "C4",
           "digito": 6,
-          "probabilidad_pct": 12.85,
+          "probabilidad_pct": 12.61,
           "frecuencia": 23,
-          "atraso": 29
+          "atraso": 30
         }
       ],
       "opciones": [
         {
           "ranking": 1,
           "numero": "6176",
-          "puntaje": 2.77,
+          "puntaje": 2.76,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 13.56,
+              "probabilidad_pct": 13.61,
               "frecuencia": 41,
-              "atraso": 9
+              "atraso": 10
             },
             {
               "posicion": "C2",
               "digito": 1,
-              "probabilidad_pct": 12.02,
+              "probabilidad_pct": 12.1,
               "frecuencia": 27,
-              "atraso": 40
+              "atraso": 41
             },
             {
               "posicion": "C3",
               "digito": 7,
-              "probabilidad_pct": 13.24,
+              "probabilidad_pct": 13.29,
               "frecuencia": 31,
-              "atraso": 15
+              "atraso": 16
             },
             {
               "posicion": "C4",
               "digito": 6,
-              "probabilidad_pct": 12.85,
+              "probabilidad_pct": 12.61,
               "frecuencia": 23,
-              "atraso": 29
+              "atraso": 30
             }
           ]
         },
         {
           "ranking": 2,
           "numero": "6876",
-          "puntaje": 2.76,
+          "puntaje": 2.75,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 13.56,
+              "probabilidad_pct": 13.61,
               "frecuencia": 41,
-              "atraso": 9
+              "atraso": 10
             },
             {
               "posicion": "C2",
               "digito": 8,
-              "probabilidad_pct": 11.96,
+              "probabilidad_pct": 12.06,
               "frecuencia": 28,
-              "atraso": 27
+              "atraso": 28
             },
             {
               "posicion": "C3",
               "digito": 7,
-              "probabilidad_pct": 13.24,
+              "probabilidad_pct": 13.29,
               "frecuencia": 31,
-              "atraso": 15
+              "atraso": 16
             },
             {
               "posicion": "C4",
               "digito": 6,
-              "probabilidad_pct": 12.85,
+              "probabilidad_pct": 12.61,
               "frecuencia": 23,
-              "atraso": 29
+              "atraso": 30
             }
           ]
         },
         {
           "ranking": 3,
           "numero": "6076",
-          "puntaje": 2.72,
+          "puntaje": 2.71,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 13.56,
+              "probabilidad_pct": 13.61,
               "frecuencia": 41,
-              "atraso": 9
+              "atraso": 10
             },
             {
               "posicion": "C2",
               "digito": 0,
-              "probabilidad_pct": 11.79,
+              "probabilidad_pct": 11.87,
               "frecuencia": 26,
-              "atraso": 37
+              "atraso": 38
             },
             {
               "posicion": "C3",
               "digito": 7,
-              "probabilidad_pct": 13.24,
+              "probabilidad_pct": 13.29,
               "frecuencia": 31,
-              "atraso": 15
+              "atraso": 16
             },
             {
               "posicion": "C4",
               "digito": 6,
-              "probabilidad_pct": 12.85,
+              "probabilidad_pct": 12.61,
               "frecuencia": 23,
-              "atraso": 29
+              "atraso": 30
             }
           ]
         }
@@ -293,140 +293,140 @@
     },
     "ambos": {
       "nombre": "Ambos",
-      "total_sorteos": 653,
+      "total_sorteos": 654,
       "numero": "6514",
       "posiciones": [
         {
           "posicion": "C1",
           "digito": 6,
-          "probabilidad_pct": 14.54,
+          "probabilidad_pct": 14.57,
           "frecuencia": 81,
-          "atraso": 22
+          "atraso": 23
         },
         {
           "posicion": "C2",
           "digito": 5,
-          "probabilidad_pct": 12.97,
+          "probabilidad_pct": 13.16,
           "frecuencia": 55,
-          "atraso": 48
+          "atraso": 49
         },
         {
           "posicion": "C3",
           "digito": 1,
-          "probabilidad_pct": 13.13,
+          "probabilidad_pct": 13.37,
           "frecuencia": 61,
-          "atraso": 18
+          "atraso": 19
         },
         {
           "posicion": "C4",
           "digito": 4,
-          "probabilidad_pct": 13.38,
+          "probabilidad_pct": 13.75,
           "frecuencia": 75,
-          "atraso": 12
+          "atraso": 13
         }
       ],
       "opciones": [
         {
           "ranking": 1,
           "numero": "6514",
-          "puntaje": 3.31,
+          "puntaje": 3.53,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 14.54,
+              "probabilidad_pct": 14.57,
               "frecuencia": 81,
-              "atraso": 22
+              "atraso": 23
             },
             {
               "posicion": "C2",
               "digito": 5,
-              "probabilidad_pct": 12.97,
+              "probabilidad_pct": 13.16,
               "frecuencia": 55,
-              "atraso": 48
+              "atraso": 49
             },
             {
               "posicion": "C3",
               "digito": 1,
-              "probabilidad_pct": 13.13,
+              "probabilidad_pct": 13.37,
               "frecuencia": 61,
-              "atraso": 18
+              "atraso": 19
             },
             {
               "posicion": "C4",
               "digito": 4,
-              "probabilidad_pct": 13.38,
+              "probabilidad_pct": 13.75,
               "frecuencia": 75,
-              "atraso": 12
+              "atraso": 13
             }
           ]
         },
         {
           "ranking": 2,
           "numero": "6414",
-          "puntaje": 3.11,
+          "puntaje": 3.35,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 14.54,
+              "probabilidad_pct": 14.57,
               "frecuencia": 81,
-              "atraso": 22
+              "atraso": 23
             },
             {
               "posicion": "C2",
               "digito": 4,
-              "probabilidad_pct": 12.19,
+              "probabilidad_pct": 12.52,
               "frecuencia": 66,
-              "atraso": 13
+              "atraso": 14
             },
             {
               "posicion": "C3",
               "digito": 1,
-              "probabilidad_pct": 13.13,
+              "probabilidad_pct": 13.37,
               "frecuencia": 61,
-              "atraso": 18
+              "atraso": 19
             },
             {
               "posicion": "C4",
               "digito": 4,
-              "probabilidad_pct": 13.38,
+              "probabilidad_pct": 13.75,
               "frecuencia": 75,
-              "atraso": 12
+              "atraso": 13
             }
           ]
         },
         {
           "ranking": 3,
-          "numero": "6510",
-          "puntaje": 3.08,
+          "numero": "6214",
+          "puntaje": 3.28,
           "posiciones": [
             {
               "posicion": "C1",
               "digito": 6,
-              "probabilidad_pct": 14.54,
+              "probabilidad_pct": 14.57,
               "frecuencia": 81,
-              "atraso": 22
+              "atraso": 23
             },
             {
               "posicion": "C2",
-              "digito": 5,
-              "probabilidad_pct": 12.97,
-              "frecuencia": 55,
-              "atraso": 48
+              "digito": 2,
+              "probabilidad_pct": 12.24,
+              "frecuencia": 65,
+              "atraso": 13
             },
             {
               "posicion": "C3",
               "digito": 1,
-              "probabilidad_pct": 13.13,
+              "probabilidad_pct": 13.37,
               "frecuencia": 61,
-              "atraso": 18
+              "atraso": 19
             },
             {
               "posicion": "C4",
-              "digito": 0,
-              "probabilidad_pct": 12.43,
-              "frecuencia": 62,
+              "digito": 4,
+              "probabilidad_pct": 13.75,
+              "frecuencia": 75,
               "atraso": 13
             }
           ]
@@ -454,11 +454,11 @@
             "veces": 1
           },
           {
-            "numero": "1465",
+            "numero": "1398",
             "veces": 1
           },
           {
-            "numero": "1653",
+            "numero": "1465",
             "veces": 1
           }
         ],
@@ -487,17 +487,17 @@
         "digitos_top": [
           {
             "posicion": "C1",
-            "digito": 5,
+            "digito": 1,
             "frecuencia": 4
           },
           {
             "posicion": "C2",
             "digito": 3,
-            "frecuencia": 7
+            "frecuencia": 8
           },
           {
             "posicion": "C3",
-            "digito": 5,
+            "digito": 9,
             "frecuencia": 4
           },
           {
@@ -547,11 +547,11 @@
             "veces": 3
           },
           {
-            "terminacion": "48",
+            "terminacion": "78",
             "veces": 3
           },
           {
-            "terminacion": "78",
+            "terminacion": "88",
             "veces": 3
           }
         ],
@@ -564,7 +564,7 @@
           {
             "posicion": "C2",
             "digito": 3,
-            "frecuencia": 15
+            "frecuencia": 16
           },
           {
             "posicion": "C3",
@@ -794,7 +794,7 @@
       {
         "id": "T4",
         "nombre": "T4 2026 (Oct–Dic)",
-        "total_sorteos": 71,
+        "total_sorteos": 72,
         "numeros_top": [
           {
             "numero": "0318",
@@ -848,7 +848,7 @@
           {
             "posicion": "C2",
             "digito": 3,
-            "frecuencia": 15
+            "frecuencia": 16
           },
           {
             "posicion": "C3",
@@ -1295,7 +1295,7 @@
       {
         "id": "30d",
         "nombre": "Últimos 30 días",
-        "total_sorteos": 55,
+        "total_sorteos": 54,
         "numeros_top": [
           {
             "numero": "0045",
@@ -1349,11 +1349,11 @@
           {
             "posicion": "C2",
             "digito": 3,
-            "frecuencia": 11
+            "frecuencia": 12
           },
           {
             "posicion": "C3",
-            "digito": 0,
+            "digito": 7,
             "frecuencia": 7
           },
           {
@@ -1366,7 +1366,7 @@
       {
         "id": "90d",
         "nombre": "Últimos 90 días",
-        "total_sorteos": 164,
+        "total_sorteos": 163,
         "numeros_top": [
           {
             "numero": "0045",
@@ -1650,7 +1650,7 @@
       {
         "id": "T4",
         "nombre": "T4 2026 (Oct–Dic)",
-        "total_sorteos": 160,
+        "total_sorteos": 161,
         "numeros_top": [
           {
             "numero": "0045",
@@ -1723,20 +1723,33 @@
   "sol": {
     "kpis": {
       "nombre": "Astro Sol",
-      "total_sorteos": 291,
+      "total_sorteos": 292,
       "fecha_inicio": "2026-01-02",
-      "fecha_fin": "2026-12-28",
+      "fecha_fin": "2026-12-29",
       "ultimo_sorteo": {
-        "fecha": "2026-12-28",
-        "sorteo": "5614",
-        "numero": "0751"
+        "fecha": "2026-12-29",
+        "sorteo": "5615",
+        "numero": "1398"
       },
-      "suma_promedio": 18.59,
+      "suma_promedio": 18.6,
       "suma_teorica": 18.0,
       "chi2_resumen": "3/4 normales (1 con desviación)",
       "chi2_normales": 3
     },
     "sorteos": [
+      {
+        "Fecha": "2026-12-29",
+        "Sorteo": "5615",
+        "Numero": "1398",
+        "C1": 1,
+        "C2": 3,
+        "C3": 9,
+        "C4": 8,
+        "Ult2": "98",
+        "Suma": 21,
+        "Paridad": "1P-3I",
+        "Rango": "2B-2A"
+      },
       {
         "Fecha": "2026-12-28",
         "Sorteo": "5614",
@@ -5526,401 +5539,401 @@
         "Posicion": "C1",
         "Digito": 0,
         "Frecuencia": 26,
-        "Porcentaje": 8.93,
-        "Esperado": 29.1,
+        "Porcentaje": 8.9,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -3.1,
-        "Atraso_Actual": 0
+        "Diferencia": -3.2,
+        "Atraso_Actual": 1
       },
       {
         "Posicion": "C1",
         "Digito": 1,
-        "Frecuencia": 23,
-        "Porcentaje": 7.9,
-        "Esperado": 29.1,
+        "Frecuencia": 24,
+        "Porcentaje": 8.22,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -6.1,
-        "Atraso_Actual": 3
+        "Diferencia": -5.2,
+        "Atraso_Actual": 0
       },
       {
         "Posicion": "C1",
         "Digito": 2,
         "Frecuencia": 17,
-        "Porcentaje": 5.84,
-        "Esperado": 29.1,
+        "Porcentaje": 5.82,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -12.1,
-        "Atraso_Actual": 55
+        "Diferencia": -12.2,
+        "Atraso_Actual": 56
       },
       {
         "Posicion": "C1",
         "Digito": 3,
         "Frecuencia": 24,
-        "Porcentaje": 8.25,
-        "Esperado": 29.1,
+        "Porcentaje": 8.22,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -5.1,
-        "Atraso_Actual": 21
+        "Diferencia": -5.2,
+        "Atraso_Actual": 22
       },
       {
         "Posicion": "C1",
         "Digito": 4,
         "Frecuencia": 37,
-        "Porcentaje": 12.71,
-        "Esperado": 29.1,
+        "Porcentaje": 12.67,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 7.9,
-        "Atraso_Actual": 5
+        "Diferencia": 7.8,
+        "Atraso_Actual": 6
       },
       {
         "Posicion": "C1",
         "Digito": 5,
         "Frecuencia": 29,
-        "Porcentaje": 9.97,
-        "Esperado": 29.1,
+        "Porcentaje": 9.93,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -0.1,
-        "Atraso_Actual": 4
+        "Diferencia": -0.2,
+        "Atraso_Actual": 5
       },
       {
         "Posicion": "C1",
         "Digito": 6,
         "Frecuencia": 41,
-        "Porcentaje": 14.09,
-        "Esperado": 29.1,
+        "Porcentaje": 14.04,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 11.9,
-        "Atraso_Actual": 9
+        "Diferencia": 11.8,
+        "Atraso_Actual": 10
       },
       {
         "Posicion": "C1",
         "Digito": 7,
         "Frecuencia": 22,
-        "Porcentaje": 7.56,
-        "Esperado": 29.1,
+        "Porcentaje": 7.53,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -7.1,
-        "Atraso_Actual": 2
+        "Diferencia": -7.2,
+        "Atraso_Actual": 3
       },
       {
         "Posicion": "C1",
         "Digito": 8,
         "Frecuencia": 34,
-        "Porcentaje": 11.68,
-        "Esperado": 29.1,
+        "Porcentaje": 11.64,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 4.9,
-        "Atraso_Actual": 10
+        "Diferencia": 4.8,
+        "Atraso_Actual": 11
       },
       {
         "Posicion": "C1",
         "Digito": 9,
         "Frecuencia": 38,
-        "Porcentaje": 13.06,
-        "Esperado": 29.1,
+        "Porcentaje": 13.01,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 8.9,
-        "Atraso_Actual": 1
+        "Diferencia": 8.8,
+        "Atraso_Actual": 2
       },
       {
         "Posicion": "C2",
         "Digito": 0,
         "Frecuencia": 26,
-        "Porcentaje": 8.93,
-        "Esperado": 29.1,
+        "Porcentaje": 8.9,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -3.1,
-        "Atraso_Actual": 37
+        "Diferencia": -3.2,
+        "Atraso_Actual": 38
       },
       {
         "Posicion": "C2",
         "Digito": 1,
         "Frecuencia": 27,
-        "Porcentaje": 9.28,
-        "Esperado": 29.1,
+        "Porcentaje": 9.25,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -2.1,
-        "Atraso_Actual": 40
+        "Diferencia": -2.2,
+        "Atraso_Actual": 41
       },
       {
         "Posicion": "C2",
         "Digito": 2,
         "Frecuencia": 34,
-        "Porcentaje": 11.68,
-        "Esperado": 29.1,
+        "Porcentaje": 11.64,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 4.9,
-        "Atraso_Actual": 8
+        "Diferencia": 4.8,
+        "Atraso_Actual": 9
       },
       {
         "Posicion": "C2",
         "Digito": 3,
-        "Frecuencia": 36,
-        "Porcentaje": 12.37,
-        "Esperado": 29.1,
+        "Frecuencia": 37,
+        "Porcentaje": 12.67,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 6.9,
-        "Atraso_Actual": 6
+        "Diferencia": 7.8,
+        "Atraso_Actual": 0
       },
       {
         "Posicion": "C2",
         "Digito": 4,
         "Frecuencia": 29,
-        "Porcentaje": 9.97,
-        "Esperado": 29.1,
+        "Porcentaje": 9.93,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -0.1,
-        "Atraso_Actual": 5
+        "Diferencia": -0.2,
+        "Atraso_Actual": 6
       },
       {
         "Posicion": "C2",
         "Digito": 5,
         "Frecuencia": 22,
-        "Porcentaje": 7.56,
-        "Esperado": 29.1,
+        "Porcentaje": 7.53,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -7.1,
-        "Atraso_Actual": 35
+        "Diferencia": -7.2,
+        "Atraso_Actual": 36
       },
       {
         "Posicion": "C2",
         "Digito": 6,
         "Frecuencia": 33,
-        "Porcentaje": 11.34,
-        "Esperado": 29.1,
+        "Porcentaje": 11.3,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 3.9,
-        "Atraso_Actual": 3
+        "Diferencia": 3.8,
+        "Atraso_Actual": 4
       },
       {
         "Posicion": "C2",
         "Digito": 7,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 0
+        "Diferencia": -1.2,
+        "Atraso_Actual": 1
       },
       {
         "Posicion": "C2",
         "Digito": 8,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 27
+        "Diferencia": -1.2,
+        "Atraso_Actual": 28
       },
       {
         "Posicion": "C2",
         "Digito": 9,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 1
+        "Diferencia": -1.2,
+        "Atraso_Actual": 2
       },
       {
         "Posicion": "C3",
         "Digito": 0,
         "Frecuencia": 30,
-        "Porcentaje": 10.31,
-        "Esperado": 29.1,
+        "Porcentaje": 10.27,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 0.9,
-        "Atraso_Actual": 2
+        "Diferencia": 0.8,
+        "Atraso_Actual": 3
       },
       {
         "Posicion": "C3",
         "Digito": 1,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 7
+        "Diferencia": -1.2,
+        "Atraso_Actual": 8
       },
       {
         "Posicion": "C3",
         "Digito": 2,
         "Frecuencia": 27,
-        "Porcentaje": 9.28,
-        "Esperado": 29.1,
+        "Porcentaje": 9.25,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -2.1,
-        "Atraso_Actual": 1
+        "Diferencia": -2.2,
+        "Atraso_Actual": 2
       },
       {
         "Posicion": "C3",
         "Digito": 3,
         "Frecuencia": 21,
-        "Porcentaje": 7.22,
-        "Esperado": 29.1,
+        "Porcentaje": 7.19,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -8.1,
-        "Atraso_Actual": 11
+        "Diferencia": -8.2,
+        "Atraso_Actual": 12
       },
       {
         "Posicion": "C3",
         "Digito": 4,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 10
+        "Diferencia": -1.2,
+        "Atraso_Actual": 11
       },
       {
         "Posicion": "C3",
         "Digito": 5,
         "Frecuencia": 35,
-        "Porcentaje": 12.03,
-        "Esperado": 29.1,
+        "Porcentaje": 11.99,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 5.9,
-        "Atraso_Actual": 0
+        "Diferencia": 5.8,
+        "Atraso_Actual": 1
       },
       {
         "Posicion": "C3",
         "Digito": 6,
         "Frecuencia": 30,
-        "Porcentaje": 10.31,
-        "Esperado": 29.1,
+        "Porcentaje": 10.27,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 0.9,
-        "Atraso_Actual": 5
+        "Diferencia": 0.8,
+        "Atraso_Actual": 6
       },
       {
         "Posicion": "C3",
         "Digito": 7,
         "Frecuencia": 31,
-        "Porcentaje": 10.65,
-        "Esperado": 29.1,
+        "Porcentaje": 10.62,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 1.9,
-        "Atraso_Actual": 15
+        "Diferencia": 1.8,
+        "Atraso_Actual": 16
       },
       {
         "Posicion": "C3",
         "Digito": 8,
         "Frecuencia": 29,
-        "Porcentaje": 9.97,
-        "Esperado": 29.1,
+        "Porcentaje": 9.93,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -0.1,
-        "Atraso_Actual": 4
+        "Diferencia": -0.2,
+        "Atraso_Actual": 5
       },
       {
         "Posicion": "C3",
         "Digito": 9,
-        "Frecuencia": 32,
-        "Porcentaje": 11.0,
-        "Esperado": 29.1,
+        "Frecuencia": 33,
+        "Porcentaje": 11.3,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 2.9,
-        "Atraso_Actual": 6
+        "Diferencia": 3.8,
+        "Atraso_Actual": 0
       },
       {
         "Posicion": "C4",
         "Digito": 0,
         "Frecuencia": 27,
-        "Porcentaje": 9.28,
-        "Esperado": 29.1,
+        "Porcentaje": 9.25,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -2.1,
-        "Atraso_Actual": 5
+        "Diferencia": -2.2,
+        "Atraso_Actual": 6
       },
       {
         "Posicion": "C4",
         "Digito": 1,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 0
+        "Diferencia": -1.2,
+        "Atraso_Actual": 1
       },
       {
         "Posicion": "C4",
         "Digito": 2,
         "Frecuencia": 31,
-        "Porcentaje": 10.65,
-        "Esperado": 29.1,
+        "Porcentaje": 10.62,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 1.9,
-        "Atraso_Actual": 9
+        "Diferencia": 1.8,
+        "Atraso_Actual": 10
       },
       {
         "Posicion": "C4",
         "Digito": 3,
         "Frecuencia": 30,
-        "Porcentaje": 10.31,
-        "Esperado": 29.1,
+        "Porcentaje": 10.27,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 0.9,
-        "Atraso_Actual": 2
+        "Diferencia": 0.8,
+        "Atraso_Actual": 3
       },
       {
         "Posicion": "C4",
         "Digito": 4,
         "Frecuencia": 29,
-        "Porcentaje": 9.97,
-        "Esperado": 29.1,
+        "Porcentaje": 9.93,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -0.1,
-        "Atraso_Actual": 7
+        "Diferencia": -0.2,
+        "Atraso_Actual": 8
       },
       {
         "Posicion": "C4",
         "Digito": 5,
         "Frecuencia": 28,
-        "Porcentaje": 9.62,
-        "Esperado": 29.1,
+        "Porcentaje": 9.59,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -1.1,
-        "Atraso_Actual": 8
+        "Diferencia": -1.2,
+        "Atraso_Actual": 9
       },
       {
         "Posicion": "C4",
         "Digito": 6,
         "Frecuencia": 23,
-        "Porcentaje": 7.9,
-        "Esperado": 29.1,
+        "Porcentaje": 7.88,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -6.1,
-        "Atraso_Actual": 29
+        "Diferencia": -6.2,
+        "Atraso_Actual": 30
       },
       {
         "Posicion": "C4",
         "Digito": 7,
         "Frecuencia": 34,
-        "Porcentaje": 11.68,
-        "Esperado": 29.1,
+        "Porcentaje": 11.64,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 4.9,
-        "Atraso_Actual": 1
+        "Diferencia": 4.8,
+        "Atraso_Actual": 2
       },
       {
         "Posicion": "C4",
         "Digito": 8,
-        "Frecuencia": 35,
-        "Porcentaje": 12.03,
-        "Esperado": 29.1,
+        "Frecuencia": 36,
+        "Porcentaje": 12.33,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": 5.9,
-        "Atraso_Actual": 4
+        "Diferencia": 6.8,
+        "Atraso_Actual": 0
       },
       {
         "Posicion": "C4",
         "Digito": 9,
         "Frecuencia": 26,
-        "Porcentaje": 8.93,
-        "Esperado": 29.1,
+        "Porcentaje": 8.9,
+        "Esperado": 29.2,
         "Porcentaje_Esperado": 10.0,
-        "Diferencia": -3.1,
-        "Atraso_Actual": 6
+        "Diferencia": -3.2,
+        "Atraso_Actual": 7
       }
     ],
     "frecuencia_por_posicion": {
@@ -5929,101 +5942,101 @@
           "Posicion": "C1",
           "Digito": 0,
           "Frecuencia": 26,
-          "Porcentaje": 8.93,
-          "Esperado": 29.1,
+          "Porcentaje": 8.9,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -3.1,
-          "Atraso_Actual": 0
+          "Diferencia": -3.2,
+          "Atraso_Actual": 1
         },
         {
           "Posicion": "C1",
           "Digito": 1,
-          "Frecuencia": 23,
-          "Porcentaje": 7.9,
-          "Esperado": 29.1,
+          "Frecuencia": 24,
+          "Porcentaje": 8.22,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -6.1,
-          "Atraso_Actual": 3
+          "Diferencia": -5.2,
+          "Atraso_Actual": 0
         },
         {
           "Posicion": "C1",
           "Digito": 2,
           "Frecuencia": 17,
-          "Porcentaje": 5.84,
-          "Esperado": 29.1,
+          "Porcentaje": 5.82,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -12.1,
-          "Atraso_Actual": 55
+          "Diferencia": -12.2,
+          "Atraso_Actual": 56
         },
         {
           "Posicion": "C1",
           "Digito": 3,
           "Frecuencia": 24,
-          "Porcentaje": 8.25,
-          "Esperado": 29.1,
+          "Porcentaje": 8.22,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -5.1,
-          "Atraso_Actual": 21
+          "Diferencia": -5.2,
+          "Atraso_Actual": 22
         },
         {
           "Posicion": "C1",
           "Digito": 4,
           "Frecuencia": 37,
-          "Porcentaje": 12.71,
-          "Esperado": 29.1,
+          "Porcentaje": 12.67,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 7.9,
-          "Atraso_Actual": 5
+          "Diferencia": 7.8,
+          "Atraso_Actual": 6
         },
         {
           "Posicion": "C1",
           "Digito": 5,
           "Frecuencia": 29,
-          "Porcentaje": 9.97,
-          "Esperado": 29.1,
+          "Porcentaje": 9.93,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -0.1,
-          "Atraso_Actual": 4
+          "Diferencia": -0.2,
+          "Atraso_Actual": 5
         },
         {
           "Posicion": "C1",
           "Digito": 6,
           "Frecuencia": 41,
-          "Porcentaje": 14.09,
-          "Esperado": 29.1,
+          "Porcentaje": 14.04,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 11.9,
-          "Atraso_Actual": 9
+          "Diferencia": 11.8,
+          "Atraso_Actual": 10
         },
         {
           "Posicion": "C1",
           "Digito": 7,
           "Frecuencia": 22,
-          "Porcentaje": 7.56,
-          "Esperado": 29.1,
+          "Porcentaje": 7.53,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -7.1,
-          "Atraso_Actual": 2
+          "Diferencia": -7.2,
+          "Atraso_Actual": 3
         },
         {
           "Posicion": "C1",
           "Digito": 8,
           "Frecuencia": 34,
-          "Porcentaje": 11.68,
-          "Esperado": 29.1,
+          "Porcentaje": 11.64,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 4.9,
-          "Atraso_Actual": 10
+          "Diferencia": 4.8,
+          "Atraso_Actual": 11
         },
         {
           "Posicion": "C1",
           "Digito": 9,
           "Frecuencia": 38,
-          "Porcentaje": 13.06,
-          "Esperado": 29.1,
+          "Porcentaje": 13.01,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 8.9,
-          "Atraso_Actual": 1
+          "Diferencia": 8.8,
+          "Atraso_Actual": 2
         }
       ],
       "C2": [
@@ -6031,101 +6044,101 @@
           "Posicion": "C2",
           "Digito": 0,
           "Frecuencia": 26,
-          "Porcentaje": 8.93,
-          "Esperado": 29.1,
+          "Porcentaje": 8.9,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -3.1,
-          "Atraso_Actual": 37
+          "Diferencia": -3.2,
+          "Atraso_Actual": 38
         },
         {
           "Posicion": "C2",
           "Digito": 1,
           "Frecuencia": 27,
-          "Porcentaje": 9.28,
-          "Esperado": 29.1,
+          "Porcentaje": 9.25,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -2.1,
-          "Atraso_Actual": 40
+          "Diferencia": -2.2,
+          "Atraso_Actual": 41
         },
         {
           "Posicion": "C2",
           "Digito": 2,
           "Frecuencia": 34,
-          "Porcentaje": 11.68,
-          "Esperado": 29.1,
+          "Porcentaje": 11.64,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 4.9,
-          "Atraso_Actual": 8
+          "Diferencia": 4.8,
+          "Atraso_Actual": 9
         },
         {
           "Posicion": "C2",
           "Digito": 3,
-          "Frecuencia": 36,
-          "Porcentaje": 12.37,
-          "Esperado": 29.1,
+          "Frecuencia": 37,
+          "Porcentaje": 12.67,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 6.9,
-          "Atraso_Actual": 6
+          "Diferencia": 7.8,
+          "Atraso_Actual": 0
         },
         {
           "Posicion": "C2",
           "Digito": 4,
           "Frecuencia": 29,
-          "Porcentaje": 9.97,
-          "Esperado": 29.1,
+          "Porcentaje": 9.93,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -0.1,
-          "Atraso_Actual": 5
+          "Diferencia": -0.2,
+          "Atraso_Actual": 6
         },
         {
           "Posicion": "C2",
           "Digito": 5,
           "Frecuencia": 22,
-          "Porcentaje": 7.56,
-          "Esperado": 29.1,
+          "Porcentaje": 7.53,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -7.1,
-          "Atraso_Actual": 35
+          "Diferencia": -7.2,
+          "Atraso_Actual": 36
         },
         {
           "Posicion": "C2",
           "Digito": 6,
           "Frecuencia": 33,
-          "Porcentaje": 11.34,
-          "Esperado": 29.1,
+          "Porcentaje": 11.3,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 3.9,
-          "Atraso_Actual": 3
+          "Diferencia": 3.8,
+          "Atraso_Actual": 4
         },
         {
           "Posicion": "C2",
           "Digito": 7,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 0
+          "Diferencia": -1.2,
+          "Atraso_Actual": 1
         },
         {
           "Posicion": "C2",
           "Digito": 8,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 27
+          "Diferencia": -1.2,
+          "Atraso_Actual": 28
         },
         {
           "Posicion": "C2",
           "Digito": 9,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 1
+          "Diferencia": -1.2,
+          "Atraso_Actual": 2
         }
       ],
       "C3": [
@@ -6133,101 +6146,101 @@
           "Posicion": "C3",
           "Digito": 0,
           "Frecuencia": 30,
-          "Porcentaje": 10.31,
-          "Esperado": 29.1,
+          "Porcentaje": 10.27,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 0.9,
-          "Atraso_Actual": 2
+          "Diferencia": 0.8,
+          "Atraso_Actual": 3
         },
         {
           "Posicion": "C3",
           "Digito": 1,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 7
+          "Diferencia": -1.2,
+          "Atraso_Actual": 8
         },
         {
           "Posicion": "C3",
           "Digito": 2,
           "Frecuencia": 27,
-          "Porcentaje": 9.28,
-          "Esperado": 29.1,
+          "Porcentaje": 9.25,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -2.1,
-          "Atraso_Actual": 1
+          "Diferencia": -2.2,
+          "Atraso_Actual": 2
         },
         {
           "Posicion": "C3",
           "Digito": 3,
           "Frecuencia": 21,
-          "Porcentaje": 7.22,
-          "Esperado": 29.1,
+          "Porcentaje": 7.19,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -8.1,
-          "Atraso_Actual": 11
+          "Diferencia": -8.2,
+          "Atraso_Actual": 12
         },
         {
           "Posicion": "C3",
           "Digito": 4,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 10
+          "Diferencia": -1.2,
+          "Atraso_Actual": 11
         },
         {
           "Posicion": "C3",
           "Digito": 5,
           "Frecuencia": 35,
-          "Porcentaje": 12.03,
-          "Esperado": 29.1,
+          "Porcentaje": 11.99,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 5.9,
-          "Atraso_Actual": 0
+          "Diferencia": 5.8,
+          "Atraso_Actual": 1
         },
         {
           "Posicion": "C3",
           "Digito": 6,
           "Frecuencia": 30,
-          "Porcentaje": 10.31,
-          "Esperado": 29.1,
+          "Porcentaje": 10.27,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 0.9,
-          "Atraso_Actual": 5
+          "Diferencia": 0.8,
+          "Atraso_Actual": 6
         },
         {
           "Posicion": "C3",
           "Digito": 7,
           "Frecuencia": 31,
-          "Porcentaje": 10.65,
-          "Esperado": 29.1,
+          "Porcentaje": 10.62,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 1.9,
-          "Atraso_Actual": 15
+          "Diferencia": 1.8,
+          "Atraso_Actual": 16
         },
         {
           "Posicion": "C3",
           "Digito": 8,
           "Frecuencia": 29,
-          "Porcentaje": 9.97,
-          "Esperado": 29.1,
+          "Porcentaje": 9.93,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -0.1,
-          "Atraso_Actual": 4
+          "Diferencia": -0.2,
+          "Atraso_Actual": 5
         },
         {
           "Posicion": "C3",
           "Digito": 9,
-          "Frecuencia": 32,
-          "Porcentaje": 11.0,
-          "Esperado": 29.1,
+          "Frecuencia": 33,
+          "Porcentaje": 11.3,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 2.9,
-          "Atraso_Actual": 6
+          "Diferencia": 3.8,
+          "Atraso_Actual": 0
         }
       ],
       "C4": [
@@ -6235,101 +6248,101 @@
           "Posicion": "C4",
           "Digito": 0,
           "Frecuencia": 27,
-          "Porcentaje": 9.28,
-          "Esperado": 29.1,
+          "Porcentaje": 9.25,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -2.1,
-          "Atraso_Actual": 5
+          "Diferencia": -2.2,
+          "Atraso_Actual": 6
         },
         {
           "Posicion": "C4",
           "Digito": 1,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 0
+          "Diferencia": -1.2,
+          "Atraso_Actual": 1
         },
         {
           "Posicion": "C4",
           "Digito": 2,
           "Frecuencia": 31,
-          "Porcentaje": 10.65,
-          "Esperado": 29.1,
+          "Porcentaje": 10.62,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 1.9,
-          "Atraso_Actual": 9
+          "Diferencia": 1.8,
+          "Atraso_Actual": 10
         },
         {
           "Posicion": "C4",
           "Digito": 3,
           "Frecuencia": 30,
-          "Porcentaje": 10.31,
-          "Esperado": 29.1,
+          "Porcentaje": 10.27,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 0.9,
-          "Atraso_Actual": 2
+          "Diferencia": 0.8,
+          "Atraso_Actual": 3
         },
         {
           "Posicion": "C4",
           "Digito": 4,
           "Frecuencia": 29,
-          "Porcentaje": 9.97,
-          "Esperado": 29.1,
+          "Porcentaje": 9.93,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -0.1,
-          "Atraso_Actual": 7
+          "Diferencia": -0.2,
+          "Atraso_Actual": 8
         },
         {
           "Posicion": "C4",
           "Digito": 5,
           "Frecuencia": 28,
-          "Porcentaje": 9.62,
-          "Esperado": 29.1,
+          "Porcentaje": 9.59,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -1.1,
-          "Atraso_Actual": 8
+          "Diferencia": -1.2,
+          "Atraso_Actual": 9
         },
         {
           "Posicion": "C4",
           "Digito": 6,
           "Frecuencia": 23,
-          "Porcentaje": 7.9,
-          "Esperado": 29.1,
+          "Porcentaje": 7.88,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -6.1,
-          "Atraso_Actual": 29
+          "Diferencia": -6.2,
+          "Atraso_Actual": 30
         },
         {
           "Posicion": "C4",
           "Digito": 7,
           "Frecuencia": 34,
-          "Porcentaje": 11.68,
-          "Esperado": 29.1,
+          "Porcentaje": 11.64,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 4.9,
-          "Atraso_Actual": 1
+          "Diferencia": 4.8,
+          "Atraso_Actual": 2
         },
         {
           "Posicion": "C4",
           "Digito": 8,
-          "Frecuencia": 35,
-          "Porcentaje": 12.03,
-          "Esperado": 29.1,
+          "Frecuencia": 36,
+          "Porcentaje": 12.33,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": 5.9,
-          "Atraso_Actual": 4
+          "Diferencia": 6.8,
+          "Atraso_Actual": 0
         },
         {
           "Posicion": "C4",
           "Digito": 9,
           "Frecuencia": 26,
-          "Porcentaje": 8.93,
-          "Esperado": 29.1,
+          "Porcentaje": 8.9,
+          "Esperado": 29.2,
           "Porcentaje_Esperado": 10.0,
-          "Diferencia": -3.1,
-          "Atraso_Actual": 6
+          "Diferencia": -3.2,
+          "Atraso_Actual": 7
         }
       ]
     },
@@ -6337,33 +6350,33 @@
       {
         "Posicion": "C1",
         "Descripcion": "C1 (Miles)",
-        "Chi2_Estadistico": 19.8247,
+        "Chi2_Estadistico": 19.3699,
         "Grados_Libertad": 9,
-        "P_Value": 0.019,
+        "P_Value": 0.0222,
         "Interpretacion": "Desviación significativa"
       },
       {
         "Posicion": "C2",
         "Descripcion": "C2 (Centenas)",
-        "Chi2_Estadistico": 5.323,
+        "Chi2_Estadistico": 5.8082,
         "Grados_Libertad": 9,
-        "P_Value": 0.8053,
+        "P_Value": 0.7589,
         "Interpretacion": "Normal"
       },
       {
         "Posicion": "C3",
         "Descripcion": "C3 (Decenas)",
-        "Chi2_Estadistico": 4.1546,
+        "Chi2_Estadistico": 4.3699,
         "Grados_Libertad": 9,
-        "P_Value": 0.9009,
+        "P_Value": 0.8854,
         "Interpretacion": "Normal"
       },
       {
         "Posicion": "C4",
         "Descripcion": "C4 (Unidades)",
-        "Chi2_Estadistico": 4.0172,
+        "Chi2_Estadistico": 4.4384,
         "Grados_Libertad": 9,
-        "P_Value": 0.9103,
+        "P_Value": 0.8803,
         "Interpretacion": "Normal"
       }
     ],
@@ -6371,710 +6384,710 @@
       {
         "Terminacion": "12",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 9
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 10
       },
       {
         "Terminacion": "78",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 19
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 20
       },
       {
         "Terminacion": "54",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 23
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 24
       },
       {
         "Terminacion": "95",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 30
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 31
       },
       {
         "Terminacion": "73",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 47
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 48
       },
       {
         "Terminacion": "89",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 64
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 65
       },
       {
         "Terminacion": "96",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 108
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 109
       },
       {
         "Terminacion": "02",
         "Frecuencia": 6,
-        "Porcentaje": 2.06,
-        "Esperado": 2.91,
-        "Atraso_Actual": 116
+        "Porcentaje": 2.05,
+        "Esperado": 2.92,
+        "Atraso_Actual": 117
       },
       {
         "Terminacion": "03",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 2
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 3
       },
       {
         "Terminacion": "88",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 4
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 5
       },
       {
         "Terminacion": "77",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 21
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 22
       },
       {
         "Terminacion": "25",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 25
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 26
       },
       {
         "Terminacion": "48",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 26
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 27
       },
       {
         "Terminacion": "81",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 39
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 40
       },
       {
         "Terminacion": "57",
         "Frecuencia": 5,
-        "Porcentaje": 1.72,
-        "Esperado": 2.91,
-        "Atraso_Actual": 91
+        "Porcentaje": 1.71,
+        "Esperado": 2.92,
+        "Atraso_Actual": 92
+      },
+      {
+        "Terminacion": "98",
+        "Frecuencia": 4,
+        "Porcentaje": 1.37,
+        "Esperado": 2.92,
+        "Atraso_Actual": 0
       },
       {
         "Terminacion": "60",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 5
+        "Esperado": 2.92,
+        "Atraso_Actual": 6
       },
       {
         "Terminacion": "14",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 7
+        "Esperado": 2.92,
+        "Atraso_Actual": 8
       },
       {
         "Terminacion": "85",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 8
+        "Esperado": 2.92,
+        "Atraso_Actual": 9
       },
       {
         "Terminacion": "32",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 11
+        "Esperado": 2.92,
+        "Atraso_Actual": 12
       },
       {
         "Terminacion": "79",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 15
+        "Esperado": 2.92,
+        "Atraso_Actual": 16
       },
       {
         "Terminacion": "49",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 27
+        "Esperado": 2.92,
+        "Atraso_Actual": 28
       },
       {
         "Terminacion": "17",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 38
+        "Esperado": 2.92,
+        "Atraso_Actual": 39
       },
       {
         "Terminacion": "40",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 46
+        "Esperado": 2.92,
+        "Atraso_Actual": 47
       },
       {
         "Terminacion": "61",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 49
+        "Esperado": 2.92,
+        "Atraso_Actual": 50
       },
       {
         "Terminacion": "10",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 58
+        "Esperado": 2.92,
+        "Atraso_Actual": 59
       },
       {
         "Terminacion": "63",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 60
+        "Esperado": 2.92,
+        "Atraso_Actual": 61
       },
       {
         "Terminacion": "87",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 74
+        "Esperado": 2.92,
+        "Atraso_Actual": 75
       },
       {
         "Terminacion": "22",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 105
+        "Esperado": 2.92,
+        "Atraso_Actual": 106
       },
       {
         "Terminacion": "24",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 106
+        "Esperado": 2.92,
+        "Atraso_Actual": 107
       },
       {
         "Terminacion": "50",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 135
+        "Esperado": 2.92,
+        "Atraso_Actual": 136
       },
       {
         "Terminacion": "71",
         "Frecuencia": 4,
         "Porcentaje": 1.37,
-        "Esperado": 2.91,
-        "Atraso_Actual": 154
+        "Esperado": 2.92,
+        "Atraso_Actual": 155
       },
       {
         "Terminacion": "51",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 0
+        "Esperado": 2.92,
+        "Atraso_Actual": 1
       },
       {
         "Terminacion": "53",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 3
+        "Esperado": 2.92,
+        "Atraso_Actual": 4
       },
       {
         "Terminacion": "47",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 10
+        "Esperado": 2.92,
+        "Atraso_Actual": 11
       },
       {
         "Terminacion": "59",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 12
+        "Esperado": 2.92,
+        "Atraso_Actual": 13
       },
       {
         "Terminacion": "65",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 13
+        "Esperado": 2.92,
+        "Atraso_Actual": 14
       },
       {
         "Terminacion": "05",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 14
+        "Esperado": 2.92,
+        "Atraso_Actual": 15
       },
       {
         "Terminacion": "18",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 16
+        "Esperado": 2.92,
+        "Atraso_Actual": 17
       },
       {
         "Terminacion": "94",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 20
+        "Esperado": 2.92,
+        "Atraso_Actual": 21
       },
       {
         "Terminacion": "52",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 24
+        "Esperado": 2.92,
+        "Atraso_Actual": 25
       },
       {
         "Terminacion": "23",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 34
+        "Esperado": 2.92,
+        "Atraso_Actual": 35
       },
       {
         "Terminacion": "13",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 36
+        "Esperado": 2.92,
+        "Atraso_Actual": 37
       },
       {
         "Terminacion": "66",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 44
+        "Esperado": 2.92,
+        "Atraso_Actual": 45
       },
       {
         "Terminacion": "28",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 45
+        "Esperado": 2.92,
+        "Atraso_Actual": 46
       },
       {
         "Terminacion": "34",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 48
+        "Esperado": 2.92,
+        "Atraso_Actual": 49
       },
       {
         "Terminacion": "68",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 56
+        "Esperado": 2.92,
+        "Atraso_Actual": 57
       },
       {
         "Terminacion": "44",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 76
+        "Esperado": 2.92,
+        "Atraso_Actual": 77
       },
       {
         "Terminacion": "58",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 82
+        "Esperado": 2.92,
+        "Atraso_Actual": 83
       },
       {
         "Terminacion": "67",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 84
-      },
-      {
-        "Terminacion": "98",
-        "Frecuencia": 3,
-        "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 87
+        "Esperado": 2.92,
+        "Atraso_Actual": 85
       },
       {
         "Terminacion": "07",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 90
+        "Esperado": 2.92,
+        "Atraso_Actual": 91
       },
       {
         "Terminacion": "90",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 93
+        "Esperado": 2.92,
+        "Atraso_Actual": 94
       },
       {
         "Terminacion": "41",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 110
+        "Esperado": 2.92,
+        "Atraso_Actual": 111
       },
       {
         "Terminacion": "37",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 133
+        "Esperado": 2.92,
+        "Atraso_Actual": 134
       },
       {
         "Terminacion": "91",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 155
+        "Esperado": 2.92,
+        "Atraso_Actual": 156
       },
       {
         "Terminacion": "64",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 167
+        "Esperado": 2.92,
+        "Atraso_Actual": 168
       },
       {
         "Terminacion": "06",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 168
+        "Esperado": 2.92,
+        "Atraso_Actual": 169
       },
       {
         "Terminacion": "55",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 187
+        "Esperado": 2.92,
+        "Atraso_Actual": 188
       },
       {
         "Terminacion": "92",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 226
+        "Esperado": 2.92,
+        "Atraso_Actual": 227
       },
       {
         "Terminacion": "00",
         "Frecuencia": 3,
         "Porcentaje": 1.03,
-        "Esperado": 2.91,
-        "Atraso_Actual": 268
+        "Esperado": 2.92,
+        "Atraso_Actual": 269
       },
       {
         "Terminacion": "27",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 1
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 2
       },
       {
         "Terminacion": "99",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 6
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 7
       },
       {
         "Terminacion": "35",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 22
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 23
       },
       {
         "Terminacion": "80",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 43
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 44
       },
       {
         "Terminacion": "33",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 50
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 51
       },
       {
         "Terminacion": "09",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 55
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 56
       },
       {
         "Terminacion": "83",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 62
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 63
       },
       {
         "Terminacion": "76",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 65
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 66
       },
       {
         "Terminacion": "56",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 66
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 67
       },
       {
         "Terminacion": "16",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 68
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 69
       },
       {
         "Terminacion": "20",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 69
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 70
       },
       {
         "Terminacion": "97",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 70
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 71
       },
       {
         "Terminacion": "11",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 77
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 78
       },
       {
         "Terminacion": "72",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 78
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 79
       },
       {
         "Terminacion": "29",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 86
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 87
       },
       {
         "Terminacion": "38",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 94
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 95
       },
       {
         "Terminacion": "45",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 107
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 108
       },
       {
         "Terminacion": "36",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 127
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 128
       },
       {
         "Terminacion": "04",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 129
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 130
       },
       {
         "Terminacion": "08",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 132
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 133
       },
       {
         "Terminacion": "69",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 210
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 211
       },
       {
         "Terminacion": "42",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 229
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 230
       },
       {
         "Terminacion": "31",
         "Frecuencia": 2,
-        "Porcentaje": 0.69,
-        "Esperado": 2.91,
-        "Atraso_Actual": 257
+        "Porcentaje": 0.68,
+        "Esperado": 2.92,
+        "Atraso_Actual": 258
       },
       {
         "Terminacion": "46",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 29
+        "Esperado": 2.92,
+        "Atraso_Actual": 30
       },
       {
         "Terminacion": "86",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 35
+        "Esperado": 2.92,
+        "Atraso_Actual": 36
       },
       {
         "Terminacion": "26",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 59
+        "Esperado": 2.92,
+        "Atraso_Actual": 60
       },
       {
         "Terminacion": "21",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 63
+        "Esperado": 2.92,
+        "Atraso_Actual": 64
       },
       {
         "Terminacion": "62",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 79
+        "Esperado": 2.92,
+        "Atraso_Actual": 80
       },
       {
         "Terminacion": "74",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 80
+        "Esperado": 2.92,
+        "Atraso_Actual": 81
       },
       {
         "Terminacion": "43",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 85
+        "Esperado": 2.92,
+        "Atraso_Actual": 86
       },
       {
         "Terminacion": "01",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 118
+        "Esperado": 2.92,
+        "Atraso_Actual": 119
       },
       {
         "Terminacion": "70",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 162
+        "Esperado": 2.92,
+        "Atraso_Actual": 163
       },
       {
         "Terminacion": "39",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 163
+        "Esperado": 2.92,
+        "Atraso_Actual": 164
       },
       {
         "Terminacion": "93",
         "Frecuencia": 1,
         "Porcentaje": 0.34,
-        "Esperado": 2.91,
-        "Atraso_Actual": 195
+        "Esperado": 2.92,
+        "Atraso_Actual": 196
       },
       {
         "Terminacion": "15",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       },
       {
         "Terminacion": "19",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       },
       {
         "Terminacion": "30",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       },
       {
         "Terminacion": "75",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       },
       {
         "Terminacion": "82",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       },
       {
         "Terminacion": "84",
         "Frecuencia": 0,
         "Porcentaje": 0.0,
-        "Esperado": 2.91,
-        "Atraso_Actual": 291
+        "Esperado": 2.92,
+        "Atraso_Actual": 292
       }
     ],
     "suma_stats": {
       "min": 3,
       "max": 32,
-      "promedio": 18.59,
-      "mediana": 19,
-      "desv_est": 5.78,
+      "promedio": 18.6,
+      "mediana": 19.0,
+      "desv_est": 5.77,
       "teorico": 18.0
     },
     "suma_dist": [
@@ -7086,7 +7099,7 @@
       {
         "Suma": 6,
         "Frecuencia": 5,
-        "Porcentaje": 1.72
+        "Porcentaje": 1.71
       },
       {
         "Suma": 7,
@@ -7096,107 +7109,107 @@
       {
         "Suma": 8,
         "Frecuencia": 6,
-        "Porcentaje": 2.06
+        "Porcentaje": 2.05
       },
       {
         "Suma": 9,
         "Frecuencia": 2,
-        "Porcentaje": 0.69
+        "Porcentaje": 0.68
       },
       {
         "Suma": 10,
         "Frecuencia": 8,
-        "Porcentaje": 2.75
+        "Porcentaje": 2.74
       },
       {
         "Suma": 11,
         "Frecuencia": 10,
-        "Porcentaje": 3.44
+        "Porcentaje": 3.42
       },
       {
         "Suma": 12,
         "Frecuencia": 7,
-        "Porcentaje": 2.41
+        "Porcentaje": 2.4
       },
       {
         "Suma": 13,
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       },
       {
         "Suma": 14,
         "Frecuencia": 13,
-        "Porcentaje": 4.47
+        "Porcentaje": 4.45
       },
       {
         "Suma": 15,
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       },
       {
         "Suma": 16,
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       },
       {
         "Suma": 17,
         "Frecuencia": 6,
-        "Porcentaje": 2.06
+        "Porcentaje": 2.05
       },
       {
         "Suma": 18,
         "Frecuencia": 29,
-        "Porcentaje": 9.97
+        "Porcentaje": 9.93
       },
       {
         "Suma": 19,
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       },
       {
         "Suma": 20,
         "Frecuencia": 17,
-        "Porcentaje": 5.84
+        "Porcentaje": 5.82
       },
       {
         "Suma": 21,
-        "Frecuencia": 20,
-        "Porcentaje": 6.87
+        "Frecuencia": 21,
+        "Porcentaje": 7.19
       },
       {
         "Suma": 22,
         "Frecuencia": 14,
-        "Porcentaje": 4.81
+        "Porcentaje": 4.79
       },
       {
         "Suma": 23,
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       },
       {
         "Suma": 24,
         "Frecuencia": 7,
-        "Porcentaje": 2.41
+        "Porcentaje": 2.4
       },
       {
         "Suma": 25,
         "Frecuencia": 14,
-        "Porcentaje": 4.81
+        "Porcentaje": 4.79
       },
       {
         "Suma": 26,
         "Frecuencia": 13,
-        "Porcentaje": 4.47
+        "Porcentaje": 4.45
       },
       {
         "Suma": 27,
         "Frecuencia": 10,
-        "Porcentaje": 3.44
+        "Porcentaje": 3.42
       },
       {
         "Suma": 28,
         "Frecuencia": 7,
-        "Porcentaje": 2.41
+        "Porcentaje": 2.4
       },
       {
         "Suma": 29,
@@ -7216,61 +7229,61 @@
       {
         "Suma": 32,
         "Frecuencia": 2,
-        "Porcentaje": 0.69
+        "Porcentaje": 0.68
       }
     ],
     "paridad_dist": [
       {
         "Patron": "4P-0I",
         "Frecuencia": 17,
-        "Porcentaje": 5.84
+        "Porcentaje": 5.82
       },
       {
         "Patron": "3P-1I",
         "Frecuencia": 78,
-        "Porcentaje": 26.8
+        "Porcentaje": 26.71
       },
       {
         "Patron": "2P-2I",
         "Frecuencia": 114,
-        "Porcentaje": 39.18
+        "Porcentaje": 39.04
       },
       {
         "Patron": "1P-3I",
-        "Frecuencia": 64,
-        "Porcentaje": 21.99
+        "Frecuencia": 65,
+        "Porcentaje": 22.26
       },
       {
         "Patron": "0P-4I",
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       }
     ],
     "rango_dist": [
       {
         "Patron": "4B-0A",
         "Frecuencia": 16,
-        "Porcentaje": 5.5
+        "Porcentaje": 5.48
       },
       {
         "Patron": "3B-1A",
         "Frecuencia": 65,
-        "Porcentaje": 22.34
+        "Porcentaje": 22.26
       },
       {
         "Patron": "2B-2A",
-        "Frecuencia": 107,
-        "Porcentaje": 36.77
+        "Frecuencia": 108,
+        "Porcentaje": 36.99
       },
       {
         "Patron": "1B-3A",
         "Frecuencia": 85,
-        "Porcentaje": 29.21
+        "Porcentaje": 29.11
       },
       {
         "Patron": "0B-4A",
         "Frecuencia": 18,
-        "Porcentaje": 6.19
+        "Porcentaje": 6.16
       }
     ]
   },
